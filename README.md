@@ -79,6 +79,19 @@ The last two need Playwright's Chromium (`npx playwright install chromium`) and 
 
 Both run in a few seconds each. `shots` walks the two viewports in parallel and caches OpenFreeMap tiles across them; `flow` backdates the persisted order's `placedAt` to jump between courier stages rather than waiting out the 90-second simulation.
 
+## Figma Cloud
+
+Two sites so WIP doesn't overwrite the demo:
+
+| Site | URL | Command |
+| --- | --- | --- |
+| Staging | https://pickup-staging.figma.site | `npm run deploy:staging` |
+| Production | the main Pickup Figma Cloud site | `npm run deploy:production` |
+
+Each command builds with `FIGMA_EXTRACT_SCHEDULES=true` and deploys the existing `.next` standalone output. Staging reads gitignored `.env.staging-figma`; production reads `.env.production-figma`. A deploy usually takes 2–3 minutes to go live.
+
+You need a Figma login the first time: `npx @payloadcms/figma@alpha login`.
+
 ## Demo caveats
 
 - No payments, accounts, or messaging. Checkout collects nothing.

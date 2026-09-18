@@ -11,7 +11,9 @@
     "typecheck": "tsc --noEmit",
     "postinstall": "node scripts/copy-maplibre-worker.mjs",
     "shots": "node scripts/screenshot.mjs",
-    "flow": "node scripts/flow.mjs"
+    "flow": "node scripts/flow.mjs",
+    "deploy:staging": "node scripts/deploy-figma.mjs staging",
+    "deploy:production": "node scripts/deploy-figma.mjs production"
   },
   "dependencies": {
     "@heroicons/react": "^2.2.0",
