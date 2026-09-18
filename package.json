@@ -12,6 +12,7 @@
     "postinstall": "node scripts/copy-maplibre-worker.mjs",
     "shots": "node scripts/screenshot.mjs",
     "flow": "node scripts/flow.mjs",
+    "deploy": "node scripts/deploy-figma.mjs production",
     "deploy:staging": "node scripts/deploy-figma.mjs staging",
     "deploy:production": "node scripts/deploy-figma.mjs production"
   },

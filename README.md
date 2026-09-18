@@ -1,100 +1,116 @@
 # Pickup
 
-A mobile-first marketplace for buying and selling secondhand things near you, demoed in Bengaluru, India.
+A fictional local resale marketplace, demoed in Bengaluru. Buyers can choose delivery at checkout: a neighbor collects the item from the seller and brings it over, rather than having to coordinate with the seller.
 
-The thing that makes Pickup different from Craigslist or Facebook Marketplace is delivery. Most secondhand sales die at the logistics step: the buyer can't fit a credenza in their car and the seller doesn't want to drive across town. In Pickup the buyer picks **Delivery** at checkout and a neighbor collects the item from the seller and brings it over, for a fee based on the item's bulk and the distance.
+**Live demo:** [https://pickup.figma.site](https://pickup.figma.site)
 
-## Running it
+## Background
+
+Pickup was created for **Config India**, in service of a more cohesive launch narrative for code-centric features like Code Layers, Payload, Code Connect, DS Home, and Specs.
+
+Rather than starting with the visual identity and static mocks (as with prior Screentime brands), this project began as a generic frontend codebase, and the brand and content emerged from there. Hopefully, this reflects the nature of many customer products, whose source of truth is the production codebase.
+
+"Local resale with delivery" was chosen for two main reasons:
+
+- Checkout and delivery experiences are regionally topical in India, and underrepresented in Figma's existing demo brands
+- Map interactions and live activities are ideal use cases for Code Layers, because they're so difficult to design with static mocks
+
+The demo app uses sample content stored in the repo, and state is persisted via local storage. Many of the items for sale are real belongings from Brand Studio Figmates!
+
+## Quickstart
+
+### Local
 
 ```bash
 npm install
 npm run dev
 ```
 
-Then open http://localhost:3000.
+Open [http://localhost:3000](http://localhost:3000). 
 
-The map uses OpenFreeMap’s Positron vector tiles through MapLibre, so the app needs network access to render them, but there is no API key or account to set up.
+The map loads OpenFreeMap Positron tiles through MapLibre (network required, no API key).
 
-## Feature tour
-
-| Screen | Route | What to try |
-| --- | --- | --- |
-| Map browse | `/map` | Items appear as photo-and-price stickers on the map. Tap one to select it and the card rail below scrolls to match. Category chips filter the pins. |
-| List browse | `/` | Category tabs plus a filter sheet for max price, condition, delivery-only, and sort order. |
-| Search | `/search` | Instant results across titles, descriptions, and neighborhoods. Recent searches persist. |
-| Item detail | `/item/[id]` | Photo, condition, distance, seller, delivery estimate, and a pickup-area mini map. |
-| Checkout | `/checkout/[id]` | Choose delivery or self-pickup and see the fee breakdown before confirming. |
-| Delivery tracking | `/delivery/[orderId]` | Watch the courier travel from their standby point to the seller and then to you, with a live status timeline. |
-| Saved | `/saved` | Everything you've bookmarked. |
-| Sell | `/sell` | Post a listing, including a toggle for whether you'll offer delivery. |
-| Your stall | `/selling` | Your active and sold listings, plus everything you've bought. |
-
-A delivery runs its full course in about 90 seconds of real time, standing in for a roughly 38-minute trip. Progress is derived from the order's timestamp, so leaving the page and coming back resumes where it should be rather than restarting.
-
-## How it's built
-
-- **Next.js 16** App Router with TypeScript and Tailwind v4
-- **shadcn/ui** on Radix, default style, `neutral` base color for the monochrome theme
-- **MapLibre GL** over OpenFreeMap Positron vector tiles (no API key). Extra street labels are hidden and land/water are tinted toward the Pickup palette so item photos stay the loudest color. `npm install` copies MapLibre’s worker into `public/maplibre/` so Next can load vector tiles.
-- **Zustand** with the `persist` middleware for saved items, orders, and your own listings
-
-There is no backend. The catalog in [src/lib/data/items.ts](src/lib/data/items.ts) is a static module of 41 seeded items scattered across real Bengaluru neighbourhoods, and everything you do on top of it is stored in `localStorage` under the `pickup-bengaluru-v1` key. Clearing site data resets the demo.
-
-### Layout of note
-
-```
-src/
-  app/                     one folder per route
-  components/
-    map/
-      canvas.tsx           the Leaflet components
-      index.tsx            dynamic ssr:false wrappers
-    app-shell.tsx          bottom tab bar on mobile, header nav on desktop
-  lib/
-    clock.ts               shared ticking clock as a React external store
-    delivery.ts            route geometry and the delivery simulation
-    filters.ts             search, filter, and sort logic
-    geo.ts                 distances, fees, formatting
-    store.ts               the persisted Zustand store
-```
-
-MapLibre reaches for `window` at import time, so every map is loaded through `next/dynamic` with `ssr: false`. `.pickup-map` gets `isolation: isolate` in `globals.css` so the canvas stays under floating search and sticky headers.
-
-Anything read from `localStorage` is gated behind `useHydrated()` so the server and client render the same markup on the first pass.
-
-## Responsive behavior
-
-Built mobile-first. On phones there's a five-tab bottom bar with Sell as the center action, full-bleed maps, thumb-height sticky action bars, and bottom sheets for filters. From the `md` breakpoint up the bottom bar becomes a header nav, grids widen to three and four columns, and at `lg` the map screen splits into a scrollable results panel beside a persistent map.
-
-## Dev checks
+Useful checks (Playwright scripts need Chromium and a running dev server):
 
 ```bash
 npm run typecheck
 npm run lint
-npm run shots   # screenshots every screen at phone and desktop widths
-npm run flow    # buys an item and samples the delivery tracking screen
+npx playwright install chromium   # once
+npm run shots                     # phone + desktop screenshots → .screenshots/
+npm run flow                      # buy an item and sample delivery tracking
 ```
 
-The last two need Playwright's Chromium (`npx playwright install chromium`) and a dev server already running. They write PNGs to `.screenshots/`, which is gitignored. Set `BASE_URL` if your dev server isn't on port 3000, or `SCALE=2` for retina captures.
+Set `BASE_URL` if the app is not on port 3000, or `SCALE=2` for retina captures.
 
-Both run in a few seconds each. `shots` walks the two viewports in parallel and caches OpenFreeMap tiles across them; `flow` backdates the persisted order's `placedAt` to jump between courier stages rather than waiting out the 90-second simulation.
+### Deploy (Figma Cloud)
 
-## Figma Cloud
-
-Two sites so WIP doesn't overwrite the demo:
+Two sites so WIP doesn't overwrite the live demo:
 
 | Site | URL | Command |
 | --- | --- | --- |
-| Staging | https://pickup-staging.figma.site | `npm run deploy:staging` |
-| Production | the main Pickup Figma Cloud site | `npm run deploy:production` |
+| Staging | [https://pickup-staging.figma.site](https://pickup-staging.figma.site) | `npm run deploy:staging` |
+| Production | [https://pickup.figma.site](https://pickup.figma.site) | `npm run deploy` or `npm run deploy:production` |
 
-Each command builds with `FIGMA_EXTRACT_SCHEDULES=true` and deploys the existing `.next` standalone output. Staging reads gitignored `.env.staging-figma`; production reads `.env.production-figma`. A deploy usually takes 2–3 minutes to go live.
+Once per machine: `npx @payloadcms/figma@alpha login`
 
-You need a Figma login the first time: `npx @payloadcms/figma@alpha login`.
+Each command builds the Next.js **standalone** bundle and uploads it to the matching Figma Cloud project. Staging reads gitignored `.env.staging-figma`; production prefers `.env.production-figma` and falls back to `.env`. Later deploys overwrite that site only. The CLI cannot rename a subdomain; `--subdomain` is only used when creating a project.
 
-## Demo caveats
+A publish usually takes 2–3 minutes to finish propagating. Do not commit `.env*`.
 
-- No payments, accounts, or messaging. Checkout collects nothing.
-- The listing form picks from a sample photo library instead of uploading files.
-- Couriers are simulated. There's no courier-side app for accepting jobs.
-- Item photos are generated images of representative vintage pieces, not real inventory.
+## Architecture
+
+**Stack:** Next.js 16 App Router, TypeScript, Tailwind v4, shadcn/ui on Radix, Heroicons, Zustand (`persist`), MapLibre GL.
+
+The app is a client-heavy marketplace with a static catalog and a simulated courier. Server rendering still matters for first paint and hydration: anything from `localStorage` waits on `useHydrated()` so the first markup matches.
+
+### Data and state
+
+- `[src/lib/data/items.ts](src/lib/data/items.ts)` — seeded listings (cutout photos, INR prices, real Bengaluru neighbourhoods). Market feed vs. the demo user’s own stall are split here.
+- `[src/lib/data/neighborhoods.ts](src/lib/data/neighborhoods.ts)` — named drop-off / listing locations.
+- `[src/lib/store.ts](src/lib/store.ts)` — Zustand store persisted under `pickup-bengaluru-v1`: saved IDs, orders, listings, recent searches.
+- `[src/lib/types.ts](src/lib/types.ts)` — categories, conditions, item size, fulfillment, delivery stages.
+- `[src/lib/geo.ts](src/lib/geo.ts)` — home pin in Indiranagar, haversine distances, delivery fees, `₹` formatting.
+- `[src/lib/browse.ts](src/lib/browse.ts)` — category (URL query so list/map stay in sync), search matching.
+- `[src/lib/delivery.ts](src/lib/delivery.ts)` — a ~90s animation standing in for a ~38 minute trip. Progress is derived from `placedAt`, so leaving and returning resumes instead of restarting.
+- `[src/lib/clock.ts](src/lib/clock.ts)` — shared ticking clock via `useSyncExternalStore`.
+
+Clearing site data resets the demo.
+
+### Routing and chrome
+
+```
+src/app/                 App Router pages
+  layout.tsx             fonts, AppShell, parallel @sheet slot
+  @sheet/                intercepting routes: item, search, categories, you
+  page.tsx               list browse
+  map/                   map browse (same catalog, different presentation)
+  item/[id]/             listing detail
+  checkout/[id]/         delivery vs self-pickup
+  delivery/[orderId]/    live courier + timeline
+  search/, sell/, selling/, saved/, you/, …
+  design-system/         in-app visual review of tokens and components
+```
+
+`[AppShell](src/components/app-shell.tsx)` wraps browse with a floating header and bottom nav. `[PersistentMapView](src/components/persistent-map-view.tsx)` **stays mounted** across navigation and is only shown on `/map`, so MapLibre does not re-init on every route change.
+
+Search, categories, item detail, and account can open as **sheets** via intercepting routes (`@sheet/(.)…`) and `[RouteSheet](src/components/route-sheet.tsx)`, or as full pages on refresh / direct load. The same page component renders in both presentations.
+
+### Maps
+
+MapLibre touches `window` at import time, so canvases load through `next/dynamic` with `ssr: false` in `[src/components/map/](src/components/map/)`. There are three surfaces: browse stickers, a courier **route** map, and a simple **pin** map on item detail. Style overrides in `style.ts` hide extra labels and tint land/water toward the Pickup palette so photos stay the loudest color. `npm install` copies MapLibre’s worker into `public/maplibre/`.
+
+### UI
+
+- `[src/design-system/](src/design-system/)` — tokens, primitives, and patterns, with a public barrel at `[src/design-system/index.ts](src/design-system/index.ts)`
+- Domain components in `[src/components/](src/components/)` compose those primitives (item cards, browse chrome, maps)
+- `/design-system` is the in-app review of ramps, semantics, and components
+
+Mobile-first: thumb-height actions, full-bleed maps, bottom sheets. From `md` up, browse chrome becomes a header; at `lg` the map screen splits into a results column beside a persistent map.
+
+### Demo limits
+
+No payments, accounts, or messaging. Listing photos come from a stock library. Couriers are simulated. Item photos are generated stand-ins, not real inventory.
+
+## What’s next
+
+The code already has a visual system (tokens, primitives, `/design-system`). The next step is to **publish a Figma library** from that system and **wire Code Connect** so canvas components stay mapped to these files. A Button mapping lives in `[src/design-system/figma/Button.figma.ts](src/design-system/figma/Button.figma.ts)`; the rest of the library is still to come.
