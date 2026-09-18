@@ -15,14 +15,14 @@
 
 .dark {
   --map-ground: var(--muted);
-  --map-block: #331730;
-  --map-building: #2e152a;
-  --map-road-path: #2a1327;
-  --map-green: #17261f;
-  --map-road-minor: #231020;
-  --map-road-arterial: #1f0e1d;
-  --map-road-major: #5c5330;
-  --map-water: #1c0d1a;
+  --map-block: #2b3034;
+  --map-building: #272c30;
+  --map-road-path: #23282c;
+  --map-green: #25312a;
+  --map-road-minor: #202529;
+  --map-road-arterial: #1d2227;
+  --map-road-major: #585928;
+  --map-water: #192026;
   --map-label: #deedf2;
 }
 

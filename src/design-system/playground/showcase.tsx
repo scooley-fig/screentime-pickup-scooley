@@ -64,6 +64,7 @@ const RAMP_SWATCHES: Record<string, Record<number, string>> = {
     600: "bg-palette-mist-600",
     700: "bg-palette-mist-700",
     800: "bg-palette-mist-800",
+    850: "bg-palette-mist-850",
     900: "bg-palette-mist-900",
     950: "bg-palette-mist-950",
   },
@@ -357,6 +358,30 @@ export function DesignSystemShowcase() {
             <Switch id="ds-switch" defaultChecked />
             <Label htmlFor="ds-switch">Delivery available</Label>
           </div>
+          <div className="flex flex-col gap-4 rounded-xl bg-card p-4">
+            <p className="text-muted-foreground">
+              White on white: the outline variant drops the fill and draws a
+              hairline instead.
+            </p>
+            <Input
+              variant="outline"
+              defaultValue="Teak side table"
+              aria-label="Title on a card"
+            />
+            <Select defaultValue="good">
+              <SelectTrigger variant="outline" aria-label="Condition on a card">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="good">Good</SelectItem>
+                <SelectItem value="fair">Fair</SelectItem>
+              </SelectContent>
+            </Select>
+            <Textarea
+              variant="outline"
+              defaultValue="Picked up in Indiranagar."
+            />
+          </div>
         </div>
       </Section>
 
@@ -384,6 +409,19 @@ export function DesignSystemShowcase() {
               <Badge variant="condition">Good</Badge>
             </SummaryCardBody>
           </SummaryCard>
+          <Card className="max-w-md">
+            <CardHeader>
+              <CardTitle>Nested surfaces</CardTitle>
+              <CardDescription>
+                A filled card on the page, an outline card inside it.
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <Card variant="outline" size="sm">
+                <CardContent>Pickup window · Today 4–6pm</CardContent>
+              </Card>
+            </CardContent>
+          </Card>
           <div className="flex items-center gap-4">
             <UserAvatar name="Priya Nair" />
             <PickupLogo />

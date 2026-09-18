@@ -124,11 +124,12 @@ const INITIAL_STATES: StateStops = {
   primaryPressed: 850,
   secondary: 400,
   secondaryHover: 500,
-  cardHover: 100,
+  cardHover: 50,
 };
 
+/** Plum and mist carry the interaction and surface steps, so both get an 850. */
 function stopsFor(name: RampName): readonly number[] {
-  return name === "plum" ? PLUM_STOPS : STOPS;
+  return name === "plum" || name === "mist" ? PLUM_STOPS : STOPS;
 }
 
 function position(stop: number) {

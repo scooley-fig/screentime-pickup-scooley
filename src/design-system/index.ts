@@ -21,6 +21,7 @@ export {
   DialogTitle,
   DialogTrigger,
 } from "./components/dialog";
+export { fieldVariants, type FieldVariant } from "./components/field";
 export { IconButton } from "./components/icon-button";
 export { Input } from "./components/input";
 export { Label } from "./components/label";

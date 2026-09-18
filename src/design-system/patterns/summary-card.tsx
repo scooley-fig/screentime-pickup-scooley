@@ -8,10 +8,7 @@ export function SummaryCard({
   ...props
 }: React.ComponentProps<typeof Card>) {
   return (
-    <Card
-      className={cn("flex-row gap-4 p-4 ring-0", className)}
-      {...props}
-    />
+    <Card className={cn("flex-row gap-4 p-4", className)} {...props} />
   );
 }
 

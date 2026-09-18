@@ -9,7 +9,7 @@
 
 :root {
   --tertiary: var(--palette-lime-800);
-  --tertiary-foreground: var(--palette-lime-300);
+  --tertiary-foreground: var(--palette-lime-200);
 }
 
 .dark {
