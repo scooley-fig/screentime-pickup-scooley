@@ -38,7 +38,6 @@ import {
   Textarea,
   UserAvatar,
 } from "@/design-system";
-import { RampLab } from "@/design-system/playground/ramp-lab";
 
 const RAMP_SWATCHES: Record<string, Record<number, string>> = {
   plum: {
@@ -64,7 +63,6 @@ const RAMP_SWATCHES: Record<string, Record<number, string>> = {
     600: "bg-palette-mist-600",
     700: "bg-palette-mist-700",
     800: "bg-palette-mist-800",
-    850: "bg-palette-mist-850",
     900: "bg-palette-mist-900",
     950: "bg-palette-mist-950",
   },
@@ -138,6 +136,9 @@ const SEMANTICS = [
   ["Primary", "bg-primary", "text-primary-foreground"],
   ["Primary hover", "bg-primary-hover", "text-primary-foreground"],
   ["Secondary", "bg-secondary", "text-secondary-foreground"],
+  ["Interaction subtle", "bg-interaction-subtle", "text-foreground"],
+  ["Interaction", "bg-interaction", "text-foreground"],
+  ["Interaction strong", "bg-interaction-strong", "text-foreground"],
   ["Muted", "bg-muted", "text-muted-foreground"],
   ["Accent", "bg-accent", "text-accent-foreground"],
   ["Destructive", "bg-destructive", "text-destructive-foreground"],
@@ -211,8 +212,6 @@ export function DesignSystemShowcase() {
           PickupLogo, StickyActionBar, SummaryCard, UserAvatar.
         </p>
       </header>
-
-      <RampLab />
 
       <Section title="Palette ramps">
         <div className="flex flex-col gap-6">
@@ -313,8 +312,25 @@ export function DesignSystemShowcase() {
           </Button>
           <Button variant="ghost">Ghost</Button>
           <Button variant="destructive">Destructive</Button>
-          <Button disabled>Disabled</Button>
           <IconButton icon={HeartIcon} aria-label="Save" />
+        </div>
+        <div className="flex flex-wrap items-center gap-4">
+          <Button disabled>Primary</Button>
+          <Button variant="secondary" disabled>
+            Secondary
+          </Button>
+          <Button variant="outline" disabled>
+            Outline
+          </Button>
+          <Button variant="overlay" disabled className="shadow-brand">
+            Overlay
+          </Button>
+          <Button variant="ghost" disabled>
+            Ghost
+          </Button>
+          <Button variant="destructive" disabled>
+            Destructive
+          </Button>
         </div>
         <div className="flex flex-wrap items-center gap-4">
           <Button size="compact">Compact</Button>

@@ -15,6 +15,9 @@
   --color-secondary: var(--secondary);
   --color-secondary-hover: var(--secondary-hover);
   --color-secondary-foreground: var(--secondary-foreground);
+  --color-interaction-subtle: var(--interaction-subtle);
+  --color-interaction: var(--interaction);
+  --color-interaction-strong: var(--interaction-strong);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--accent);
@@ -61,7 +64,6 @@
   --color-palette-mist-600: var(--palette-mist-600);
   --color-palette-mist-700: var(--palette-mist-700);
   --color-palette-mist-800: var(--palette-mist-800);
-  --color-palette-mist-850: var(--palette-mist-850);
   --color-palette-mist-900: var(--palette-mist-900);
   --color-palette-mist-950: var(--palette-mist-950);
   --color-palette-plum-50: var(--palette-plum-50);

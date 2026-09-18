@@ -1,7 +1,7 @@
-/* Opacity scale for scrims and hairlines only — never control fills or disabled. */
+/* Shared opacity stops for hairlines, scrims, and interaction state layers. */
 
 :root {
   --opacity-10: 10%;
-  --opacity-12: 12%;
+  --opacity-15: 15%;
   --opacity-20: 20%;
 }
