@@ -5,10 +5,10 @@ import { usePathname, useSearchParams } from "next/navigation";
 import { MagnifyingGlassIcon } from "@heroicons/react/24/outline";
 import { ChevronDownIcon } from "@heroicons/react/20/solid";
 
-import { PickupLogo } from "@/components/pickup-logo";
-import { UserAvatar } from "@/components/user-avatar";
-import { Button } from "@/components/ui/button";
-import { IconButton } from "@/components/ui/icon-button";
+import { PickupLogo } from "@/design-system";
+import { UserAvatar } from "@/design-system";
+import { Button } from "@/design-system";
+import { IconButton } from "@/design-system";
 import { categoryLabel, parseCategory } from "@/lib/browse";
 import { ME } from "@/lib/data/items";
 import { cn } from "@/lib/utils";

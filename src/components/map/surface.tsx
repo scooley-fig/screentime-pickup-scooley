@@ -2,7 +2,7 @@
 
 import type { Ref } from "react";
 
-import { ProgressIndicator } from "@/components/ui/progress-indicator";
+import { ProgressIndicator } from "@/design-system";
 import { cn } from "@/lib/utils";
 
 import { MapLoader } from "./loader";

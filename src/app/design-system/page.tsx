@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-import { DesignSystemShowcase } from "@/components/design-system/showcase";
+import { DesignSystemShowcase } from "@/design-system/playground/showcase";
 
 export const metadata: Metadata = {
   title: "Visual Design System — Pickup",

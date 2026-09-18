@@ -4,8 +4,8 @@ import * as React from "react"
 import { Dialog as DialogPrimitive } from "radix-ui"
 
 import { cn } from "@/lib/utils"
-import { Button } from "@/components/ui/button"
-import { IconButton } from "@/components/ui/icon-button"
+import { Button } from "@/design-system/components/button"
+import { IconButton } from "@/design-system/components/icon-button"
 import { XMarkIcon } from "@heroicons/react/24/outline"
 
 function Dialog({

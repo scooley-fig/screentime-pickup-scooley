@@ -4,7 +4,7 @@ import { TruckIcon } from "@heroicons/react/24/outline";
 import { ConditionBadge } from "@/components/condition-badge";
 import { ItemImage } from "@/components/item-image";
 import { SaveButton } from "@/components/save-button";
-import { Badge } from "@/components/ui/badge";
+import { Badge } from "@/design-system";
 import { HOME, distanceKm, formatDistance, formatPrice } from "@/lib/geo";
 import type { Item } from "@/lib/types";
 import { cn } from "@/lib/utils";
@@ -24,7 +24,7 @@ export function ItemCard({
     <Link
       href={`/item/${item.id}`}
       className={cn(
-        "group relative flex flex-col gap-0 border-r border-b p-4 transition-colors hover:bg-card/60",
+        "group relative flex flex-col gap-4 border-r border-b p-4 transition-colors hover:bg-card-hover",
         className,
       )}
     >

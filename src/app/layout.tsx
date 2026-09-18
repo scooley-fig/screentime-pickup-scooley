@@ -5,6 +5,10 @@ import {
   Special_Gothic_Condensed_One,
 } from "next/font/google";
 
+import {
+  COLOR_SCHEME_SCRIPT,
+  ColorSchemeSync,
+} from "@/components/color-scheme";
 import { AppShell } from "@/components/app-shell";
 
 import "maplibre-gl/dist/maplibre-gl.css";
@@ -40,7 +44,11 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 1,
-  themeColor: "#deedf2",
+  colorScheme: "light dark",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#deedf2" },
+    { media: "(prefers-color-scheme: dark)", color: "#230016" },
+  ],
 };
 
 export default function RootLayout({
@@ -50,9 +58,16 @@ export default function RootLayout({
   return (
     <html
       lang="en-IN"
+      suppressHydrationWarning
       className={`${specialGothic.variable} ${specialGothicCondensed.variable} ${dmMono.variable} antialiased`}
     >
+      <head>
+        <script
+          dangerouslySetInnerHTML={{ __html: COLOR_SCHEME_SCRIPT }}
+        />
+      </head>
       <body className="relative flex h-dvh flex-col overflow-hidden bg-background text-foreground">
+        <ColorSchemeSync />
         <AppShell>{children}</AppShell>
         {sheet}
       </body>

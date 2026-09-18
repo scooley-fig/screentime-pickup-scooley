@@ -5,11 +5,11 @@ import { useSearchParams } from "next/navigation";
 import { Suspense, useMemo } from "react";
 import { MagnifyingGlassPlusIcon } from "@heroicons/react/24/outline";
 
-import { EmptyState } from "@/components/empty-state";
+import { EmptyState } from "@/design-system";
 import { ItemCard } from "@/components/item-card";
-import { PageContainer } from "@/components/page-container";
+import { PageContainer } from "@/design-system";
 import { PromoRail } from "@/components/promo-rail";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/design-system";
 import {
   browseHref,
   categoryLabel,

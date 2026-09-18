@@ -1,64 +1,46 @@
 "use client";
 
-import Link from "next/link";
 import {
   MagnifyingGlassIcon,
   XMarkIcon,
 } from "@heroicons/react/24/outline";
+import { Slot } from "radix-ui";
 
-import { IconButton } from "@/components/ui/icon-button";
+import { IconButton } from "@/design-system/components/icon-button";
 import { cn } from "@/lib/utils";
 
-type SearchLinkProps = {
-  href: string;
-  placeholder: string;
-  className?: string;
-  "aria-label"?: string;
-};
+const fieldClassName =
+  "flex h-control w-full items-center gap-2 rounded-full bg-card px-4 text-muted-foreground transition-colors outline-none hover:bg-card-hover focus-visible:ring-3 focus-visible:ring-ring";
 
-type SearchInputProps = Omit<
+type SearchFieldProps = Omit<
   React.ComponentProps<"input">,
   "className" | "type"
 > & {
-  href?: never;
   className?: string;
   onClear?: () => void;
   clearLabel?: string;
+  asChild?: boolean;
+  children?: React.ReactNode;
 };
 
-const fieldClassName =
-  "flex h-control w-full items-center rounded-full bg-card text-muted-foreground transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/50";
-
-/** Shared browse-search presentation for both linked and editable contexts. */
-export function SearchField(props: SearchLinkProps | SearchInputProps) {
-  if ("href" in props && typeof props.href === "string") {
-    const {
-      href,
-      placeholder,
-      className,
-      "aria-label": ariaLabel,
-    } = props;
-
+/** Browse search: input, or `asChild` to compose a link without a nested box. */
+export function SearchField({
+  className,
+  onClear,
+  clearLabel = "Clear search",
+  value,
+  asChild = false,
+  children,
+  ...inputProps
+}: SearchFieldProps) {
+  if (asChild) {
     return (
-      <Link
-        href={href}
-        aria-label={ariaLabel}
-        className={cn(fieldClassName, "gap-2 px-4", className)}
-      >
-        <MagnifyingGlassIcon aria-hidden className="size-icon shrink-0" />
-        <span className="truncate">{placeholder}</span>
-      </Link>
+      <Slot.Root className={cn(fieldClassName, className)}>
+        {children}
+      </Slot.Root>
     );
   }
 
-  const inputFieldProps = props as SearchInputProps;
-  const {
-    className,
-    onClear,
-    clearLabel = "Clear search",
-    value,
-    ...inputProps
-  } = inputFieldProps;
   const hasValue = typeof value === "string" && value.length > 0;
 
   return (
@@ -84,8 +66,6 @@ export function SearchField(props: SearchLinkProps | SearchInputProps) {
           icon={XMarkIcon}
           aria-label={clearLabel}
           onClick={onClear}
-          // Centered with margins, not a translate: the button's press state
-          // animates `translate`, which would cancel out the centering.
           className="absolute inset-y-0 right-2 my-auto"
         />
       )}

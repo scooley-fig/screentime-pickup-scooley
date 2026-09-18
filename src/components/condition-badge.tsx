@@ -1,4 +1,4 @@
-import { Badge } from "@/components/ui/badge";
+import { Badge } from "@/design-system";
 import type { Condition } from "@/lib/types";
 
 export function ConditionBadge({

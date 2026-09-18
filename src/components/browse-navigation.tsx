@@ -12,7 +12,7 @@ import {
   MapIcon as MapSolid,
 } from "@heroicons/react/24/solid";
 
-import { IconButton } from "@/components/ui/icon-button";
+import { IconButton } from "@/design-system";
 import { browseHref, parseCategory } from "@/lib/browse";
 import { cn } from "@/lib/utils";
 

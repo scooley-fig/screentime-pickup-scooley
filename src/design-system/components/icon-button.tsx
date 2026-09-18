@@ -1,7 +1,7 @@
 import * as React from "react";
 import { Slot } from "radix-ui";
 
-import { Button } from "@/components/ui/button";
+import { Button } from "@/design-system/components/button";
 import { cn } from "@/lib/utils";
 
 type IconButtonProps = Omit<React.ComponentProps<typeof Button>, "size"> & {

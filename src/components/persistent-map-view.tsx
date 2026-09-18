@@ -66,7 +66,7 @@ function SelectedItemCard({ item }: { item: Item }) {
   return (
     <Link
       href={`/item/${item.id}`}
-      className="relative flex w-full max-w-sm gap-4 rounded-xl bg-card p-2 shadow-float transition-colors"
+      className="relative flex w-full max-w-sm gap-4 rounded-xl bg-card p-2 shadow-float transition-colors hover:bg-card-hover"
     >
       <div
         className="relative size-16 shrink-0 overflow-hidden rounded-lg"
@@ -77,7 +77,7 @@ function SelectedItemCard({ item }: { item: Item }) {
           alt={item.title}
           fill
           sizes="64px"
-          className="object-contain p-1.5"
+          className="object-contain p-2"
         />
       </div>
       <div className="flex min-w-0 flex-1 flex-col justify-center pr-8">

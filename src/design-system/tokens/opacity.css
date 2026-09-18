@@ -1,0 +1,7 @@
+/* Opacity scale for scrims and hairlines only — never control fills or disabled. */
+
+:root {
+  --opacity-10: 10%;
+  --opacity-12: 12%;
+  --opacity-20: 20%;
+}

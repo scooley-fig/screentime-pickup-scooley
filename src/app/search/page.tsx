@@ -1,17 +1,16 @@
 "use client";
 
+import Link from "next/link";
+
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   ClockIcon,
   MagnifyingGlassMinusIcon,
 } from "@heroicons/react/24/outline";
 
-import { EmptyState } from "@/components/empty-state";
+import { Button, EmptyState, PageContainer, SearchField } from "@/design-system";
 import { ItemCard } from "@/components/item-card";
-import { PageContainer } from "@/components/page-container";
 import { PageHeader } from "@/components/page-header";
-import { Button } from "@/components/ui/button";
-import { SearchField } from "@/components/ui/search-field";
 import { searchItems } from "@/lib/browse";
 import { MARKET_ITEMS } from "@/lib/data/items";
 import { useHydrated, useStore } from "@/lib/store";
@@ -95,8 +94,11 @@ export default function SearchPage() {
           icon={MagnifyingGlassMinusIcon}
           title={`No results for "${query.trim()}"`}
           description="Check the spelling, or browse by category to see everything listed nearby."
-          actionLabel="Browse all items"
-          actionHref="/"
+          action={
+            <Button asChild>
+              <Link href="/">Browse all items</Link>
+            </Button>
+          }
         />
       ) : (
         <>

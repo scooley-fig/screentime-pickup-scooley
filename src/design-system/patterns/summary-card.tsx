@@ -1,6 +1,6 @@
 import Image from "next/image";
 
-import { Card } from "@/components/ui/card";
+import { Card } from "@/design-system/components/card";
 import { cn } from "@/lib/utils";
 
 export function SummaryCard({
@@ -41,7 +41,7 @@ export function SummaryCardImage({
         alt={alt}
         fill
         sizes={`${pixels}px`}
-        className="object-contain p-1.5"
+        className="object-contain p-2"
       />
     </div>
   );
@@ -53,7 +53,7 @@ export function SummaryCardBody({
 }: React.ComponentProps<"div">) {
   return (
     <div
-      className={cn("min-w-0 flex-1 space-y-1", className)}
+      className={cn("flex min-w-0 flex-1 flex-col gap-1", className)}
       {...props}
     />
   );

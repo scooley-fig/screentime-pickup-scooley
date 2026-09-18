@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import { ChevronLeftIcon, XMarkIcon } from "@heroicons/react/24/outline";
 
-import { IconButton } from "@/components/ui/icon-button";
+import { IconButton } from "@/design-system";
 import { cn } from "@/lib/utils";
 import { useRoutePresentation } from "@/components/route-sheet";
 
@@ -46,7 +46,7 @@ export function PageHeader({
       className={cn(
         // Equal side tracks keep the title centered on the header itself,
         // regardless of how wide the action is.
-        "grid h-browse-header grid-cols-[1fr_minmax(0,auto)_1fr] items-center gap-1 px-4",
+        "grid h-browse-header grid-cols-[1fr_minmax(0,auto)_1fr] items-center gap-2 px-4",
         isOverlay
           ? "absolute inset-x-0 top-0 z-30"
           : "sticky top-0 z-20 bg-background/95 backdrop-blur",

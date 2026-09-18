@@ -9,18 +9,18 @@ import {
   TruckIcon,
 } from "@heroicons/react/24/outline";
 
-import { EmptyState } from "@/components/empty-state";
-import { PageContainer } from "@/components/page-container";
+import { EmptyState } from "@/design-system";
+import { PageContainer } from "@/design-system";
 import { PageHeader } from "@/components/page-header";
 import {
   SummaryCard,
   SummaryCardBody,
   SummaryCardImage,
-} from "@/components/summary-card";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { IconButton } from "@/components/ui/icon-button";
-import { Skeleton } from "@/components/ui/skeleton";
+} from "@/design-system";
+import { Button } from "@/design-system";
+import { Badge } from "@/design-system";
+import { IconButton } from "@/design-system";
+import { Skeleton } from "@/design-system";
 import { formatPrice } from "@/lib/geo";
 import { formatRelativeTime } from "@/lib/time";
 import { useHydrated, useStore } from "@/lib/store";
@@ -71,7 +71,7 @@ export default function SellingPage() {
       </div>
 
       {!hydrated ? (
-        <div className="space-y-4 p-4 md:px-6">
+        <div className="flex flex-col gap-4 p-4 md:px-6">
           {Array.from({ length: 3 }).map((_, i) => (
             <Skeleton key={i} className="h-24 rounded-xl" />
           ))}
@@ -82,8 +82,11 @@ export default function SellingPage() {
             icon={TagIcon}
             title="No active listings"
             description="Post something from around the house and offer delivery so buyers across town can take it."
-            actionLabel="List an item"
-            actionHref="/sell"
+            action={
+            <Button asChild>
+              <Link href="/sell">List an item</Link>
+            </Button>
+          }
           />
         ) : (
           <EmptyState
@@ -93,7 +96,7 @@ export default function SellingPage() {
           />
         )
       ) : (
-        <ul className="space-y-4 p-4 md:px-6">
+        <ul className="flex flex-col gap-4 p-4 md:px-6">
           {shown.map((item) => (
             <ListingRow
               key={item.id}
@@ -143,7 +146,7 @@ function TabButton({
           className={cn(
             "size-5 justify-center rounded-full px-0 tabular-nums",
             active
-              ? "bg-primary text-card"
+              ? "bg-primary text-primary-foreground"
               : "bg-muted-foreground text-background",
           )}
         >

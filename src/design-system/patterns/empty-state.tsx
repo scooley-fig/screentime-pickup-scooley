@@ -1,37 +1,35 @@
-import Link from "next/link";
-import type { ComponentType } from "react";
+import type { ComponentType, ReactNode } from "react";
 
-import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 
 export function EmptyState({
   icon: Icon,
   title,
   description,
-  actionLabel,
-  actionHref,
+  action,
+  className,
 }: {
   icon: ComponentType<{ className?: string }>;
   title: string;
   description: string;
-  actionLabel?: string;
-  actionHref?: string;
+  action?: ReactNode;
+  className?: string;
 }) {
   return (
-    <div className="flex flex-col items-center justify-center gap-4 px-6 py-16 text-center">
+    <div
+      className={cn(
+        "flex flex-col items-center justify-center gap-4 px-6 py-16 text-center",
+        className,
+      )}
+    >
       <span className="flex size-control items-center justify-center rounded-full bg-primary text-primary-foreground">
         <Icon className="size-icon" />
       </span>
-      <div className="space-y-1">
+      <div className="flex flex-col gap-1">
         <p>{title}</p>
-        <p className="mx-auto max-w-xs text-muted-foreground">
-          {description}
-        </p>
+        <p className="max-w-xs text-muted-foreground">{description}</p>
       </div>
-      {actionLabel && actionHref && (
-        <Button asChild className="mt-2">
-          <Link href={actionHref}>{actionLabel}</Link>
-        </Button>
-      )}
+      {action}
     </div>
   );
 }

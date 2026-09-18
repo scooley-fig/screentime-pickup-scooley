@@ -5,18 +5,18 @@ import { useParams } from "next/navigation";
 import { useMemo } from "react";
 import { ArchiveBoxXMarkIcon, CheckIcon } from "@heroicons/react/24/outline";
 
-import { EmptyState } from "@/components/empty-state";
+import { EmptyState } from "@/design-system";
 import { RouteMap } from "@/components/map";
-import { PageContainer } from "@/components/page-container";
+import { PageContainer } from "@/design-system";
 import { PageHeader } from "@/components/page-header";
 import {
   SummaryCard,
   SummaryCardBody,
   SummaryCardImage,
-} from "@/components/summary-card";
-import { Button } from "@/components/ui/button";
-import { Separator } from "@/components/ui/separator";
-import { Skeleton } from "@/components/ui/skeleton";
+} from "@/design-system";
+import { Button } from "@/design-system";
+import { Separator } from "@/design-system";
+import { Skeleton } from "@/design-system";
 import {
   STAGE_ORDER,
   courierPosition,
@@ -60,8 +60,11 @@ export default function DeliveryPage() {
           icon={ArchiveBoxXMarkIcon}
           title="Order not found"
           description="This order isn't on this device. Orders in the demo are stored locally in your browser."
-          actionLabel="Browse items"
-          actionHref="/"
+          action={
+            <Button asChild>
+              <Link href="/">Browse items</Link>
+            </Button>
+          }
         />
       </PageContainer>
     );

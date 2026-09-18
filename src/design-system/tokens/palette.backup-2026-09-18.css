@@ -1,0 +1,77 @@
+/* Backup before applying the ramp-lab export on 2026-09-18. */
+
+:root {
+  --palette-neutral-0: #ffffff;
+  --palette-neutral-50: #f6f6f6;
+  --palette-neutral-100: #ececec;
+  --palette-neutral-200: #d9d9d9;
+  --palette-neutral-300: #c0c0c0;
+  --palette-neutral-400: #9a9a9a;
+  --palette-neutral-500: #737373;
+  --palette-neutral-600: #5c5c5c;
+  --palette-neutral-700: #454545;
+  --palette-neutral-800: #2d2d2d;
+  --palette-neutral-900: #1c1c1c;
+  --palette-neutral-950: #0f0f0f;
+
+  --palette-mist-50: #f4fafc;
+  --palette-mist-100: #deedf2;
+  --palette-mist-200: #d9edf3;
+  --palette-mist-300: #c5d8de;
+  --palette-mist-400: #aabcc1;
+  --palette-mist-500: #8aa3ab;
+  --palette-mist-600: #5e686b;
+  --palette-mist-700: #4a595e;
+  --palette-mist-800: #3a4548;
+  --palette-mist-900: #2a3336;
+  --palette-mist-950: #1a2022;
+
+  --palette-plum-50: #f6eef4;
+  --palette-plum-100: #e8d4e3;
+  --palette-plum-200: #d4b0c9;
+  --palette-plum-300: #b87eaa;
+  --palette-plum-400: #95507f;
+  --palette-plum-500: #7a3a68;
+  --palette-plum-600: #6b2c5e;
+  --palette-plum-700: #5e2355;
+  --palette-plum-800: #4a1c43;
+  --palette-plum-850: #3a1a35;
+  --palette-plum-900: #2a1227;
+  --palette-plum-950: #1a0a18;
+
+  --palette-lime-50: #f8ffd9;
+  --palette-lime-100: #f1feba;
+  --palette-lime-200: #ebfeba;
+  --palette-lime-300: #d9ffbc;
+  --palette-lime-400: #c5e89a;
+  --palette-lime-500: #9ec45c;
+  --palette-lime-600: #7a9a38;
+  --palette-lime-700: #5c7330;
+  --palette-lime-800: #414420;
+  --palette-lime-900: #2c3016;
+  --palette-lime-950: #1a1c0d;
+
+  --palette-olive-50: #e8f5e8;
+  --palette-olive-100: #c5e8c8;
+  --palette-olive-200: #9ed4a8;
+  --palette-olive-300: #6bb87a;
+  --palette-olive-400: #3d8f55;
+  --palette-olive-500: #1a6e3a;
+  --palette-olive-600: #0d5c30;
+  --palette-olive-700: #094e26;
+  --palette-olive-800: #063d1d;
+  --palette-olive-900: #042c15;
+  --palette-olive-950: #021a0c;
+
+  --palette-danger-50: oklch(0.96 0.02 27);
+  --palette-danger-100: oklch(0.92 0.05 27);
+  --palette-danger-200: oklch(0.86 0.09 27);
+  --palette-danger-300: oklch(0.78 0.14 27);
+  --palette-danger-400: oklch(0.704 0.191 22.216);
+  --palette-danger-500: oklch(0.577 0.245 27.325);
+  --palette-danger-600: oklch(0.51 0.22 27);
+  --palette-danger-700: oklch(0.44 0.19 27);
+  --palette-danger-800: oklch(0.38 0.15 27);
+  --palette-danger-900: oklch(0.32 0.12 27);
+  --palette-danger-950: oklch(0.24 0.08 27);
+}

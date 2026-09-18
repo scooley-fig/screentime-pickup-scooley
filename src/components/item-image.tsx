@@ -3,7 +3,7 @@
 import Image, { type ImageProps } from "next/image";
 import { useState } from "react";
 
-import { ProgressIndicator } from "@/components/ui/progress-indicator";
+import { ProgressIndicator } from "@/design-system";
 import { cn } from "@/lib/utils";
 
 /**

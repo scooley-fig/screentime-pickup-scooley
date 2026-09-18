@@ -1,12 +1,14 @@
 "use client";
 
+import Link from "next/link";
+
 import { HeartIcon } from "@heroicons/react/24/outline";
 
-import { EmptyState } from "@/components/empty-state";
+import { Button, EmptyState } from "@/design-system";
 import { ItemCard } from "@/components/item-card";
-import { PageContainer } from "@/components/page-container";
+import { PageContainer } from "@/design-system";
 import { PageHeader } from "@/components/page-header";
-import { Skeleton } from "@/components/ui/skeleton";
+import { Skeleton } from "@/design-system";
 import { findItem, useHydrated, useStore } from "@/lib/store";
 
 export default function SavesPage() {
@@ -31,8 +33,11 @@ export default function SavesPage() {
           icon={HeartIcon}
           title="Nothing saved yet"
           description="Tap the heart on any listing and it will show up here so you can come back to it."
-          actionLabel="Find something"
-          actionHref="/"
+          action={
+            <Button asChild>
+              <Link href="/">Find something</Link>
+            </Button>
+          }
         />
       ) : (
         <div className="grid grid-cols-2 border-t md:grid-cols-3 lg:grid-cols-4">
