@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "componentName": "SearchField",
+    "filePath": "src/design-system/components/search-field.tsx"
+  },
+  "codeProperties": {
+    "placeholder": {
+      "type": "string",
+      "name": "Placeholder"
+    },
+    "clearLabel": {
+      "type": "string",
+      "name": "Clear Label",
+      "defaultValue": "Clear search"
+    },
+    "asChild": {
+      "type": "boolean",
+      "name": "As Child",
+      "defaultValue": false
+    },
+    "disabled": {
+      "type": "boolean",
+      "name": "Disabled",
+      "defaultValue": false
+    }
+  }
+}

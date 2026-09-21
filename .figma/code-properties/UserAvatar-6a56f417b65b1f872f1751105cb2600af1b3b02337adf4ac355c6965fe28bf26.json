@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "componentName": "UserAvatar",
+    "filePath": "src/design-system/patterns/user-avatar.tsx"
+  },
+  "codeProperties": {
+    "name": {
+      "type": "string",
+      "name": "Name"
+    }
+  }
+}
