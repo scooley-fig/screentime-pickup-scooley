@@ -31,8 +31,7 @@
         "secondary",
         "overlay",
         "ghost",
-        "destructive",
-        "link"
+        "destructive"
       ],
       "control": {
         "type": "select",
@@ -42,8 +41,7 @@
           "secondary": "Secondary",
           "overlay": "Overlay",
           "ghost": "Ghost",
-          "destructive": "Destructive",
-          "link": "Link"
+          "destructive": "Destructive"
         }
       }
     },

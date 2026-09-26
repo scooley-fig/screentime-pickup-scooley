@@ -1,11 +1,9 @@
 "use client";
 
-import Link from "next/link";
 import { useState } from "react";
 import {
   ArrowRightIcon,
   HeartIcon,
-  MagnifyingGlassIcon,
   ShoppingBagIcon,
 } from "@heroicons/react/24/outline";
 
@@ -187,6 +185,8 @@ function Swatch({
 
 export function DesignSystemShowcase() {
   const [query, setQuery] = useState("teak");
+  const [invalidQuery, setInvalidQuery] = useState("teak");
+  const [outlineQuery, setOutlineQuery] = useState("teak");
 
   return (
     <main className="mx-auto flex w-full max-w-6xl flex-col gap-16 px-4 py-8 md:px-6 md:py-16">
@@ -312,7 +312,7 @@ export function DesignSystemShowcase() {
           </Button>
           <Button variant="ghost">Ghost</Button>
           <Button variant="destructive">Destructive</Button>
-          <IconButton icon={HeartIcon} aria-label="Save" />
+          <Button variant="link">Link</Button>
         </div>
         <div className="flex flex-wrap items-center gap-4">
           <Button disabled>Primary</Button>
@@ -331,6 +331,9 @@ export function DesignSystemShowcase() {
           <Button variant="destructive" disabled>
             Destructive
           </Button>
+          <Button variant="link" disabled>
+            Link
+          </Button>
         </div>
         <div className="flex flex-wrap items-center gap-4">
           <Button size="compact">Compact</Button>
@@ -338,6 +341,61 @@ export function DesignSystemShowcase() {
             Continue
             <ArrowRightIcon data-icon="inline-end" />
           </Button>
+          <p className="text-muted-foreground">
+            Inline{" "}
+            <Button variant="link">link button</Button>{" "}
+            inside body copy.
+          </p>
+        </div>
+        <div className="flex flex-wrap items-center gap-4">
+          <IconButton icon={HeartIcon} aria-label="Save" />
+          <IconButton variant="secondary" icon={HeartIcon} aria-label="Save" />
+          <IconButton variant="outline" icon={HeartIcon} aria-label="Save" />
+          <IconButton variant="overlay" icon={HeartIcon} aria-label="Save" />
+          <IconButton variant="ghost" icon={HeartIcon} aria-label="Save" />
+          <IconButton variant="destructive" icon={HeartIcon} aria-label="Save" />
+        </div>
+        <div className="flex flex-wrap items-center gap-4">
+          <IconButton icon={HeartIcon} aria-label="Save" disabled />
+          <IconButton
+            variant="secondary"
+            icon={HeartIcon}
+            aria-label="Save"
+            disabled
+          />
+          <IconButton
+            variant="outline"
+            icon={HeartIcon}
+            aria-label="Save"
+            disabled
+          />
+          <IconButton
+            variant="overlay"
+            icon={HeartIcon}
+            aria-label="Save"
+            disabled
+          />
+          <IconButton
+            variant="ghost"
+            icon={HeartIcon}
+            aria-label="Save"
+            disabled
+          />
+          <IconButton
+            variant="destructive"
+            icon={HeartIcon}
+            aria-label="Save"
+            disabled
+          />
+        </div>
+        <div className="flex flex-wrap items-center gap-4">
+          <IconButton size="compact" icon={HeartIcon} aria-label="Save" />
+          <IconButton
+            size="compact"
+            variant="ghost"
+            icon={HeartIcon}
+            aria-label="Save"
+          />
         </div>
       </Section>
 
@@ -354,12 +412,15 @@ export function DesignSystemShowcase() {
             placeholder="Search"
             aria-label="Search"
           />
-          <SearchField asChild>
-            <Link href="/search" aria-label="Open search">
-              <MagnifyingGlassIcon className="size-icon shrink-0" />
-              Search listings
-            </Link>
-          </SearchField>
+          <SearchField
+            value={invalidQuery}
+            onChange={(e) => setInvalidQuery(e.target.value)}
+            onClear={() => setInvalidQuery("")}
+            placeholder="Search"
+            aria-label="Invalid search"
+            aria-invalid
+          />
+          <SearchField disabled placeholder="Search" aria-label="Disabled search" />
           <Select defaultValue="good">
             <SelectTrigger aria-label="Condition">
               <SelectValue />
@@ -370,9 +431,26 @@ export function DesignSystemShowcase() {
             </SelectContent>
           </Select>
           <Textarea defaultValue="Picked up in Indiranagar." />
-          <div className="flex items-center gap-2">
-            <Switch id="ds-switch" defaultChecked />
-            <Label htmlFor="ds-switch">Delivery available</Label>
+          <Input disabled placeholder="Disabled" aria-label="Disabled title" />
+          <Select disabled defaultValue="good">
+            <SelectTrigger aria-label="Disabled condition">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="good">Good</SelectItem>
+            </SelectContent>
+          </Select>
+          <Textarea disabled defaultValue="Disabled notes" />
+          <div className="flex flex-wrap items-center gap-4">
+            <div className="flex items-center gap-2">
+              <Switch id="ds-switch" defaultChecked />
+              <Label htmlFor="ds-switch">Delivery available</Label>
+            </div>
+            <Switch aria-label="Off" />
+            <Switch size="sm" defaultChecked aria-label="Small on" />
+            <Switch size="sm" aria-label="Small off" />
+            <Switch disabled defaultChecked aria-label="Disabled on" />
+            <Switch disabled aria-label="Disabled off" />
           </div>
           <div className="flex flex-col gap-4 rounded-xl bg-card p-4">
             <p className="text-muted-foreground">
@@ -383,6 +461,14 @@ export function DesignSystemShowcase() {
               variant="outline"
               defaultValue="Teak side table"
               aria-label="Title on a card"
+            />
+            <SearchField
+              variant="outline"
+              value={outlineQuery}
+              onChange={(e) => setOutlineQuery(e.target.value)}
+              onClear={() => setOutlineQuery("")}
+              placeholder="Search"
+              aria-label="Search on a card"
             />
             <Select defaultValue="good">
               <SelectTrigger variant="outline" aria-label="Condition on a card">

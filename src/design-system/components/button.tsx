@@ -5,7 +5,7 @@ import { Slot } from "radix-ui"
 import { cn } from "@/lib/utils"
 
 const buttonVariants = cva(
-  "group/button inline-flex shrink-0 items-center justify-center rounded-full border border-transparent bg-clip-padding whitespace-nowrap transition-colors outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:border-transparent disabled:bg-interaction-subtle disabled:text-muted-foreground disabled:shadow-none disabled:no-underline disabled:backdrop-blur-sm aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "group/button inline-flex shrink-0 items-center justify-center rounded-full border border-transparent whitespace-nowrap transition-[color,background-color] outline-none select-none focus-visible:border-transparent focus-visible:ring-3 focus-visible:ring-ring active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:border-transparent disabled:bg-interaction-subtle disabled:text-muted-foreground disabled:shadow-none disabled:no-underline disabled:backdrop-blur-sm aria-invalid:border-transparent aria-invalid:ring-3 aria-invalid:ring-destructive [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
@@ -21,7 +21,8 @@ const buttonVariants = cva(
           "hover:bg-interaction-subtle hover:text-foreground hover:backdrop-blur-sm active:bg-interaction active:backdrop-blur-sm aria-expanded:bg-interaction-subtle aria-expanded:text-foreground aria-expanded:backdrop-blur-sm",
         destructive:
           "bg-destructive text-destructive-foreground hover:bg-destructive-hover",
-        link: "text-primary underline-offset-4 hover:underline",
+        // Outline corners grow by offset + width: 1px + 4px + 3px = the 8px ring radius in Figma.
+        link: "rounded-[1px] text-primary underline underline-offset-4 hover:text-primary-hover focus-visible:border-transparent focus-visible:ring-0 focus-visible:outline-solid focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-ring active:text-primary-pressed disabled:bg-transparent disabled:backdrop-blur-none",
       },
       size: {
         default:
@@ -33,6 +34,14 @@ const buttonVariants = cva(
           "size-control-compact p-0 [&_svg:not([class*='size-'])]:size-4",
       },
     },
+    compoundVariants: [
+      {
+        variant: "link",
+        size: ["default", "compact"],
+        class:
+          "h-auto gap-1 px-0 has-data-[icon=inline-end]:pr-0 has-data-[icon=inline-start]:pl-0",
+      },
+    ],
     defaultVariants: {
       variant: "default",
       size: "default",

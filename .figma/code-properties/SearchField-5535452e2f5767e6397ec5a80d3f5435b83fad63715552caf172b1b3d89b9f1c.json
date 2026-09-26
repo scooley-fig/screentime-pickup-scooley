@@ -14,10 +14,11 @@
       "name": "Clear Label",
       "defaultValue": "Clear search"
     },
-    "asChild": {
-      "type": "boolean",
-      "name": "As Child",
-      "defaultValue": false
+    "variant": {
+      "type": "enum",
+      "name": "Variant",
+      "options": ["filled", "outline"],
+      "defaultValue": "filled"
     },
     "disabled": {
       "type": "boolean",

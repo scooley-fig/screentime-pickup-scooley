@@ -64,7 +64,7 @@ export function BrowseHeader() {
           href="/you"
           aria-label="You"
           className={cn(
-            "pointer-events-auto justify-self-end rounded-full focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none",
+            "pointer-events-auto justify-self-end rounded-full",
             onMap && "shadow-brand",
           )}
         >

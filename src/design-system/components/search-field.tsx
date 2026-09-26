@@ -1,72 +1,82 @@
 "use client";
 
+import * as React from "react";
 import {
   MagnifyingGlassIcon,
   XMarkIcon,
 } from "@heroicons/react/24/outline";
-import { Slot } from "radix-ui";
 
+import { type FieldVariant } from "@/design-system/components/field";
 import { IconButton } from "@/design-system/components/icon-button";
+import { Input } from "@/design-system/components/input";
 import { cn } from "@/lib/utils";
 
-const fieldClassName =
-  "flex h-control w-full items-center gap-2 rounded-full bg-card px-4 text-muted-foreground transition-colors outline-none hover:bg-card-hover focus-visible:ring-3 focus-visible:ring-ring";
-
-type SearchFieldProps = Omit<
-  React.ComponentProps<"input">,
-  "className" | "type"
-> & {
-  className?: string;
+type SearchFieldProps = Omit<React.ComponentProps<"input">, "type"> & {
+  variant?: FieldVariant;
   onClear?: () => void;
   clearLabel?: string;
-  asChild?: boolean;
-  children?: React.ReactNode;
 };
 
-/** Browse search: input, or `asChild` to compose a link without a nested box. */
+/**
+ * A text field with pill corners, a leading search icon, and a clear button
+ * that appears once there is a value.
+ */
 export function SearchField({
   className,
+  variant = "filled",
   onClear,
   clearLabel = "Clear search",
   value,
-  asChild = false,
-  children,
-  ...inputProps
+  defaultValue,
+  disabled,
+  onChange,
+  ...props
 }: SearchFieldProps) {
-  if (asChild) {
-    return (
-      <Slot.Root className={cn(fieldClassName, className)}>
-        {children}
-      </Slot.Root>
-    );
+  const isControlled = value !== undefined;
+  const [uncontrolledValue, setUncontrolledValue] = React.useState(
+    () => (typeof defaultValue === "string" ? defaultValue : ""),
+  );
+  const currentValue = isControlled ? String(value ?? "") : uncontrolledValue;
+  const showClear = !disabled && currentValue.length > 0;
+
+  function handleChange(event: React.ChangeEvent<HTMLInputElement>) {
+    if (!isControlled) setUncontrolledValue(event.target.value);
+    onChange?.(event);
   }
 
-  const hasValue = typeof value === "string" && value.length > 0;
+  function handleClear() {
+    if (!isControlled) setUncontrolledValue("");
+    onClear?.();
+    onChange?.({
+      target: { value: "" },
+      currentTarget: { value: "" },
+    } as React.ChangeEvent<HTMLInputElement>);
+  }
 
   return (
-    <div className={cn("relative w-full", className)}>
+    <div data-slot="search-field" className={cn("relative w-full", className)}>
       <MagnifyingGlassIcon
         aria-hidden
-        className="pointer-events-none absolute top-1/2 left-4 size-icon -translate-y-1/2 text-muted-foreground"
+        className="pointer-events-none absolute top-1/2 left-4 z-10 size-icon -translate-y-1/2 text-muted-foreground"
       />
-      <input
-        {...inputProps}
-        value={value}
+      <Input
+        {...props}
         type="search"
-        className={cn(
-          fieldClassName,
-          "pr-12 pl-12 text-foreground placeholder:text-muted-foreground [&::-webkit-search-cancel-button]:hidden",
-        )}
+        variant={variant}
+        value={currentValue}
+        disabled={disabled}
+        onChange={handleChange}
+        className="rounded-full pr-12 pl-12 [&::-webkit-search-cancel-button]:hidden"
       />
-      {hasValue && onClear && (
+      {showClear && (
         <IconButton
           type="button"
           size="compact"
           variant="ghost"
           icon={XMarkIcon}
           aria-label={clearLabel}
-          onClick={onClear}
-          className="absolute inset-y-0 right-2 my-auto"
+          onClick={handleClear}
+          className="absolute inset-y-0 right-2 z-10 my-auto"
         />
       )}
     </div>

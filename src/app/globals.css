@@ -19,6 +19,24 @@
   * {
     @apply border-border;
   }
+
+  /* Kill the browser's blue focus ring. Keyboard focus gets a 3px ring-colored
+     outline that follows the element's radius — same weight as form controls.
+     DS components that already use `outline-none` + `ring-3` keep that treatment. */
+  :focus {
+    outline: none;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--ring);
+    outline-offset: 0;
+  }
+
+  canvas:focus,
+  canvas:focus-visible {
+    outline: none;
+  }
+
   /* Base type lives on body so the root keeps a 16px rem basis for Tailwind sizing. */
   body {
     @apply bg-background text-foreground;

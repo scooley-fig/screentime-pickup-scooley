@@ -1,13 +1,18 @@
 import * as React from "react";
+import { type VariantProps } from "class-variance-authority";
 import { Slot } from "radix-ui";
 
-import { Button } from "@/design-system/components/button";
+import { Button, buttonVariants } from "@/design-system/components/button";
 import { cn } from "@/lib/utils";
 
-type IconButtonProps = Omit<React.ComponentProps<typeof Button>, "size"> & {
+type IconButtonProps = Omit<
+  React.ComponentProps<typeof Button>,
+  "size" | "variant"
+> & {
   "aria-label": string;
   icon: React.ElementType;
   size?: "default" | "compact";
+  variant?: Exclude<VariantProps<typeof buttonVariants>["variant"], "link">;
   iconClassName?: string;
 };
 

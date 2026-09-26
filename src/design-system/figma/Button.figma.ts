@@ -1,26 +1,43 @@
-// url=https://www.figma.com/design/cYhkEybFnRrkDkzkNFsvKM/Pickup-Design-System?node-id=2-75
+// url=https://www.figma.com/design/QL2ziCPwTmHCUqlQCmhi5t/branch/YJrdzzXXVZsiUisefHqwFp/Pickup---Brand?node-id=66-332
 // source=src/design-system/components/button.tsx
 // component=Button
 import figma from 'figma'
 const instance = figma.selectedInstance
 
-const variant = instance.getEnum('variant', {
-  default: 'default',
-  secondary: 'secondary',
-  overlay: 'overlay',
+const variant = instance.getEnum('Variant', {
+  Default: 'default',
+  Overlay: 'overlay',
+  Outline: 'outline',
+  Secondary: 'secondary',
+  Ghost: 'ghost',
+  Destructive: 'destructive',
+  Link: 'link',
 })
-const state = instance.getEnum('state', {
-  default: 'default',
-  hover: 'hover',
-  disabled: 'disabled',
+const size = instance.getEnum('Size', {
+  Default: 'default',
+  Compact: 'compact',
 })
+const state = instance.getEnum('State', {
+  Default: 'default',
+  Hover: 'hover',
+  Pressed: 'pressed',
+  Focus: 'focus',
+  Disabled: 'disabled',
+})
+const trailingIcon = instance.getBoolean('Trailing icon')
+const icon = instance.getInstanceSwap('Icon')
+const label = instance.getString('Label')
 
-const label = instance.findText('Button')
-const text = label && 'textContent' in label ? label.textContent : 'Button'
+let example = figma.code`<Button variant="${variant}" size="${size}" ${state === 'disabled' ? 'disabled' : ''}>${label}</Button>`
+
+if (trailingIcon && icon && icon.type === 'INSTANCE') {
+  const iconExample = icon.executeTemplate().example
+  example = figma.code`<Button variant="${variant}" size="${size}" ${state === 'disabled' ? 'disabled' : ''}>${label}${iconExample}</Button>`
+}
 
 export default {
-  example: figma.code`<Button variant="${variant}" ${state === 'disabled' ? 'disabled' : ''}>${text}</Button>`,
-  imports: ['import { Button } from "@/design-system"'],
+  example,
+  imports: ['import { Button } from "@pickup/design-system"'],
   id: 'button',
   metadata: { nestable: true },
 }

@@ -42,7 +42,7 @@ export function BrowseNavigation() {
             href={browseHref("/", category)}
             aria-label="Show list view"
             aria-current={!onMap ? "page" : undefined}
-            className="flex size-6 items-center justify-center rounded focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+            className="flex size-6 items-center justify-center rounded"
           >
             <HomeIcon className="size-6" />
           </Link>
@@ -50,7 +50,7 @@ export function BrowseNavigation() {
             href={browseHref("/map", category)}
             aria-label="Show map view"
             aria-current={onMap ? "page" : undefined}
-            className="flex size-6 items-center justify-center rounded focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+            className="flex size-6 items-center justify-center rounded"
           >
             <MapIcon className="size-6" />
           </Link>
