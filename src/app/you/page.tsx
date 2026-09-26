@@ -5,7 +5,7 @@ import {
   UserCircleIcon,
 } from "@heroicons/react/24/outline";
 
-import { PageContainer } from "@/components/page-container";
+import { PageContainer } from "@/design-system";
 import { PageHeader } from "@/components/page-header";
 import { PageMenu } from "@/components/page-menu";
 

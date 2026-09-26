@@ -9,17 +9,17 @@ import {
 import { StarIcon as StarSolid } from "@heroicons/react/24/solid";
 
 import { ConditionBadge } from "@/components/condition-badge";
-import { EmptyState } from "@/components/empty-state";
+import { EmptyState } from "@/design-system";
 import { ItemImage } from "@/components/item-image";
-import { UserAvatar } from "@/components/user-avatar";
+import { UserAvatar } from "@/design-system";
 import { PinMap } from "@/components/map";
-import { PageContainer } from "@/components/page-container";
+import { PageContainer } from "@/design-system";
 import { PageHeader } from "@/components/page-header";
 import { SaveButton } from "@/components/save-button";
-import { StickyActionBar } from "@/components/sticky-action-bar";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Separator } from "@/components/ui/separator";
+import { StickyActionBar } from "@/design-system";
+import { Badge } from "@/design-system";
+import { Button } from "@/design-system";
+import { Separator } from "@/design-system";
 import {
   HOME,
   SIZE_LABEL,
@@ -44,8 +44,11 @@ export default function ItemPage() {
           icon={ArchiveBoxXMarkIcon}
           title="This listing is gone"
           description="It may have been sold or taken down. There's plenty more nearby."
-          actionLabel="Browse items"
-          actionHref="/"
+          action={
+            <Button asChild>
+              <Link href="/">Browse items</Link>
+            </Button>
+          }
         />
       </PageContainer>
     );

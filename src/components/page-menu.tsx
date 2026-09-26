@@ -17,7 +17,7 @@ export function PageMenu({ items }: { items: PageMenuItem[] }) {
           <Link
             key={item.href}
             href={item.href}
-            className="flex min-h-14 items-center gap-2 px-4 py-2 transition-colors hover:bg-card/40"
+            className="flex min-h-14 items-center gap-2 px-4 py-2 transition-colors hover:bg-card-hover"
           >
             <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-card">
               <Icon className="size-6" />

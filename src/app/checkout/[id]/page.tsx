@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+
 import { useParams, useRouter } from "next/navigation";
 import { useState } from "react";
 import {
@@ -8,19 +10,19 @@ import {
   TruckIcon,
 } from "@heroicons/react/24/outline";
 
-import { EmptyState } from "@/components/empty-state";
-import { PageContainer } from "@/components/page-container";
+import { EmptyState } from "@/design-system";
+import { PageContainer } from "@/design-system";
 import { PageHeader } from "@/components/page-header";
-import { StickyActionBar } from "@/components/sticky-action-bar";
+import { StickyActionBar } from "@/design-system";
 import {
   SummaryCard,
   SummaryCardBody,
   SummaryCardImage,
-} from "@/components/summary-card";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Separator } from "@/components/ui/separator";
+} from "@/design-system";
+import { Button } from "@/design-system";
+import { Input } from "@/design-system";
+import { Label } from "@/design-system";
+import { Separator } from "@/design-system";
 import {
   HOME,
   SIZE_LABEL,
@@ -52,8 +54,11 @@ export default function CheckoutPage() {
           icon={ArchiveBoxXMarkIcon}
           title="This listing is gone"
           description="It may have been sold or taken down while you were deciding."
-          actionLabel="Browse items"
-          actionHref="/"
+          action={
+            <Button asChild>
+              <Link href="/">Browse items</Link>
+            </Button>
+          }
         />
       </PageContainer>
     );
@@ -221,7 +226,7 @@ function FulfillmentOption({
       className={cn(
         "flex w-full gap-4 rounded-xl border p-4 text-left transition-colors",
         selected ? "bg-muted" : "border-border",
-        disabled && "opacity-50",
+        disabled && "bg-muted text-muted-foreground",
       )}
     >
       <span

@@ -3,16 +3,16 @@
 import Link from "next/link";
 import { ShoppingBagIcon } from "@heroicons/react/24/outline";
 
-import { EmptyState } from "@/components/empty-state";
-import { PageContainer } from "@/components/page-container";
+import { EmptyState } from "@/design-system";
+import { PageContainer } from "@/design-system";
 import { PageHeader } from "@/components/page-header";
 import {
   SummaryCard,
   SummaryCardBody,
   SummaryCardImage,
-} from "@/components/summary-card";
-import { Button } from "@/components/ui/button";
-import { Skeleton } from "@/components/ui/skeleton";
+} from "@/design-system";
+import { Button } from "@/design-system";
+import { Skeleton } from "@/design-system";
 import { useClock } from "@/lib/clock";
 import { progressFor, stageAt } from "@/lib/delivery";
 import { formatPrice } from "@/lib/geo";
@@ -27,7 +27,7 @@ export default function PurchasesPage() {
     <PageContainer width="narrow" className="pb-10">
       <PageHeader title="Purchases" fallbackHref="/you" />
       {!hydrated ? (
-        <div className="space-y-4 p-4 md:px-6">
+        <div className="flex flex-col gap-4 p-4 md:px-6">
           {Array.from({ length: 3 }).map((_, i) => (
             <Skeleton key={i} className="h-24 rounded-xl" />
           ))}
@@ -37,11 +37,14 @@ export default function PurchasesPage() {
           icon={ShoppingBagIcon}
           title="No purchases yet"
           description="Your orders and delivery status will appear here."
-          actionLabel="Browse items"
-          actionHref="/"
+          action={
+            <Button asChild>
+              <Link href="/">Browse items</Link>
+            </Button>
+          }
         />
       ) : (
-        <ul className="space-y-4 p-4 md:px-6">
+        <ul className="flex flex-col gap-4 p-4 md:px-6">
           {orders.map((order) => (
             <PurchaseRow key={order.id} order={order} />
           ))}

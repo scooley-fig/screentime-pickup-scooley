@@ -12,7 +12,7 @@ import {
 
 import { PageHeader } from "@/components/page-header";
 import { PageMenu } from "@/components/page-menu";
-import { PageContainer } from "@/components/page-container";
+import { PageContainer } from "@/design-system";
 import { browseHref } from "@/lib/browse";
 import { CATEGORIES } from "@/lib/types";
 

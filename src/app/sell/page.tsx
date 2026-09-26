@@ -5,20 +5,20 @@ import { useState } from "react";
 import { PlusIcon } from "@heroicons/react/24/outline";
 
 import { PageHeader } from "@/components/page-header";
-import { PageContainer } from "@/components/page-container";
-import { StickyActionBar } from "@/components/sticky-action-bar";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+import { PageContainer } from "@/design-system";
+import { StickyActionBar } from "@/design-system";
+import { Button } from "@/design-system";
+import { Input } from "@/design-system";
+import { Label } from "@/design-system";
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select";
-import { Switch } from "@/components/ui/switch";
-import { Textarea } from "@/components/ui/textarea";
+} from "@/design-system";
+import { Switch } from "@/design-system";
+import { Textarea } from "@/design-system";
 import { STOCK_IMAGES } from "@/lib/data/items";
 import { NEIGHBORHOOD_NAMES } from "@/lib/data/neighborhoods";
 import { useStore } from "@/lib/store";

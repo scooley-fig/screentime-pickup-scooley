@@ -139,7 +139,18 @@ function usePickupMap({
     };
     map.on("load", handleLoad);
 
+    const restyle = () => {
+      if (mapRef.current && styleReadyRef.current) {
+        applyPickupStyle(mapRef.current);
+      }
+    };
+    document.documentElement.addEventListener("color-scheme-change", restyle);
+
     return () => {
+      document.documentElement.removeEventListener(
+        "color-scheme-change",
+        restyle,
+      );
       map.off("load", handleLoad);
       map.off("idle", revealCanvas);
       styleReadyRef.current = false;

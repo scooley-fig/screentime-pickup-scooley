@@ -44,19 +44,18 @@ Set `BASE_URL` if the app is not on port 3000, or `SCALE=2` for retina captures.
 
 ### Deploy (Figma Cloud)
 
-The demo app is hosted on Figma Cloud.
+Two sites so WIP doesn't overwrite the live demo:
+
+| Site | URL | Command |
+| --- | --- | --- |
+| Staging | [https://pickup-staging.figma.site](https://pickup-staging.figma.site) | `npm run deploy:staging` |
+| Production | [https://pickup.figma.site](https://pickup.figma.site) | `npm run deploy` or `npm run deploy:production` |
 
 Once per machine: `npx @payloadcms/figma@alpha login`
 
-Then:
+Each command builds the Next.js **standalone** bundle and uploads it to the matching Figma Cloud project. Staging reads gitignored `.env.staging-figma`; production prefers `.env.production-figma` and falls back to `.env`. Later deploys overwrite that site only. The CLI cannot rename a subdomain; `--subdomain` is only used when creating a project.
 
-```bash
-npm run deploy
-```
-
-That builds the Next.js **standalone** bundle and uploads it to Figma Cloud. This folder is bound to [pickup.figma.site](https://pickup.figma.site) by `FIGMA_PROJECT_ID` in a gitignored `.env`. Later deploys overwrite that project. The CLI cannot rename a subdomain; `--subdomain` is only used when creating a project.
-
-A publish usually takes 2–3 minutes to finish propagating. Do not commit `.env`.
+A publish usually takes 2–3 minutes to finish propagating. Do not commit `.env*`.
 
 ## Architecture
 
@@ -102,10 +101,9 @@ MapLibre touches `window` at import time, so canvases load through `next/dynamic
 
 ### UI
 
-- `[src/components/ui/](src/components/ui/)` — shadcn primitives (buttons, sheets, inputs, …).
-- Domain components next to them: item cards, browse header, sticky action bars, avatars, empty states.
-- Tokens and type live in `[src/app/globals.css](src/app/globals.css)` (`Special Gothic`, condensed display, DM Mono, ice-blue canvas, brand shadows).
-- `/design-system` is the public review surface for those foundations.
+- `[src/design-system/](src/design-system/)` — tokens, primitives, and patterns, with a public barrel at `[src/design-system/index.ts](src/design-system/index.ts)`
+- Domain components in `[src/components/](src/components/)` compose those primitives (item cards, browse chrome, maps)
+- `/design-system` is the in-app review of ramps, semantics, and components
 
 Mobile-first: thumb-height actions, full-bleed maps, bottom sheets. From `md` up, browse chrome becomes a header; at `lg` the map screen splits into a results column beside a persistent map.
 
@@ -115,6 +113,4 @@ No payments, accounts, or messaging. Listing photos come from a stock library. C
 
 ## What’s next
 
-The code already has a visual system (tokens, primitives, `/design-system`). The next step is to **publish a Figma library** from that system and **wire Code Connect** so canvas components stay mapped to these files. That is the intended harmony: design explores on top of the same buttons, type, and color the app ships, and Code Layers / DS Home have a real library instead of one-off frames.
-
-Code Connect is not set up in this repo yet.
+The code already has a visual system (tokens, primitives, `/design-system`). The next step is to **publish a Figma library** from that system and **wire Code Connect** so canvas components stay mapped to these files. A Button mapping lives in `[src/design-system/figma/Button.figma.ts](src/design-system/figma/Button.figma.ts)`; the rest of the library is still to come.

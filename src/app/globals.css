@@ -1,213 +1,42 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
+@import "../design-system/tokens/index.css";
+@import "./styles/chrome.css";
+@import "./styles/map.css";
 
 @custom-variant dark (&:is(.dark *));
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-special);
-  --font-mono: var(--font-dm-mono);
-  --font-heading: var(--font-special);
-  --font-display: var(--font-special-condensed);
-  --text-label-small: 0.75rem;
-  --text-label-small--line-height: 1rem;
-  --text-body-medium: 1rem;
-  --text-body-medium--line-height: 1.5rem;
-  --text-body-large: 1.125rem;
-  --text-body-large--line-height: 1.5rem;
-  --text-heading-medium: 1.5rem;
-  --text-heading-medium--line-height: 2rem;
-  --text-display-medium: 2rem;
-  --text-display-medium--line-height: 2rem;
-  --color-sidebar-ring: var(--sidebar-ring);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar: var(--sidebar);
-  --color-chart-5: var(--chart-5);
-  --color-chart-4: var(--chart-4);
-  --color-chart-3: var(--chart-3);
-  --color-chart-2: var(--chart-2);
-  --color-chart-1: var(--chart-1);
-  --color-ring: var(--ring);
-  --color-input: var(--input);
-  --color-border: var(--border);
-  --color-destructive: var(--destructive);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-accent: var(--accent);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-muted: var(--muted);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-secondary: var(--secondary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-primary: var(--primary);
-  --color-tertiary-foreground: var(--tertiary-foreground);
-  --color-tertiary: var(--tertiary);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-popover: var(--popover);
-  --color-card-foreground: var(--card-foreground);
-  --color-card: var(--card);
-  --shadow-brand: 0 3px 5px rgb(28 26 22 / 0.1);
-  --shadow-float: 0 8px 12px rgb(28 26 22 / 0.1);
-  --spacing-control: 3rem;
-  --spacing-control-compact: 2rem;
-  --spacing-icon: 1.5rem;
-  --spacing-icon-mini: 1.25rem;
-  --spacing-page-gutter: 1rem;
-  --spacing-page-gutter-wide: 1.5rem;
-  --spacing-floating-nav: calc(5.75rem + env(safe-area-inset-bottom, 0px));
-  --spacing-browse-header: 5rem;
-  --radius-sm: 0.5rem;
-  --radius-md: 0.5rem;
-  --radius-lg: 0.5rem;
-  --radius-xl: 1rem;
-  --radius-2xl: 1rem;
-  --radius-3xl: 1.5rem;
-  --radius-4xl: 1.5rem;
-}
-
-:root {
-  --background: #deedf2;
-  --foreground: #2d2d2d;
-  --card: #ffffff;
-  --card-foreground: #2d2d2d;
-  --popover: #ffffff;
-  --popover-foreground: #2d2d2d;
-  --primary: #5e2355;
-  --primary-foreground: #d9edf3;
-  --tertiary: #414420;
-  --tertiary-foreground: #d9ffbc;
-  --secondary: #d9edf3;
-  --secondary-foreground: #5e2355;
-  --muted: #c5d8de;
-  --muted-foreground: #5e686b;
-  --accent: #f1feba;
-  --accent-foreground: #094e26;
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: rgb(45 45 45 / 13%);
-  --input: rgb(45 45 45 / 13%);
-  --ring: #5e2355;
-  --chart-1: #5e2355;
-  --chart-2: #d9edf3;
-  --chart-3: #f1feba;
-  --chart-4: #414420;
-  --chart-5: #d9ffbc;
-  --radius: 0.5rem;
-  --sidebar: #ffffff;
-  --sidebar-foreground: #2d2d2d;
-  --sidebar-primary: #5e2355;
-  --sidebar-primary-foreground: #d9edf3;
-  --sidebar-accent: #d9edf3;
-  --sidebar-accent-foreground: #5e2355;
-  --sidebar-border: rgb(45 45 45 / 13%);
-  --sidebar-ring: #5e2355;
-  --map-ground: var(--muted);
-  --map-block: #bbd1d8;
-  --map-building: #b5ccd4;
-  --map-road-path: #aec8d0;
-  --map-green: #aecbc4;
-  --map-road-minor: #a4c1cb;
-  --map-road-arterial: #9dbcc7;
-  --map-road-major: #ebfeba;
-  --map-water: #97b8c3;
-  --map-label: #4a595e;
-}
-
-.dark {
-  --background: #1a0a18;
-  --foreground: #deedf2;
-  --card: #2a1227;
-  --card-foreground: #deedf2;
-  --popover: #2a1227;
-  --popover-foreground: #deedf2;
-  --primary: #d9edf3;
-  --primary-foreground: #5e2355;
-  --tertiary: #d9ffbc;
-  --tertiary-foreground: #414420;
-  --secondary: #5e2355;
-  --secondary-foreground: #d9edf3;
-  --muted: #3a1a35;
-  --muted-foreground: #aabcc1;
-  --accent: #f1feba;
-  --accent-foreground: #094e26;
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: rgb(255 255 255 / 12%);
-  --input: rgb(255 255 255 / 14%);
-  --ring: #d9edf3;
-  --chart-1: #d9edf3;
-  --chart-2: #f1feba;
-  --chart-3: #d9ffbc;
-  --chart-4: #d9edf3;
-  --chart-5: #5e2355;
-  --sidebar: #2a1227;
-  --sidebar-foreground: #deedf2;
-  --sidebar-primary: #d9edf3;
-  --sidebar-primary-foreground: #5e2355;
-  --sidebar-accent: #5e2355;
-  --sidebar-accent-foreground: #d9edf3;
-  --sidebar-border: rgb(255 255 255 / 12%);
-  --sidebar-ring: #d9edf3;
-  --map-ground: var(--muted);
-  --map-block: #331730;
-  --map-building: #2e152a;
-  --map-road-path: #2a1327;
-  --map-green: #17261f;
-  --map-road-minor: #231020;
-  --map-road-arterial: #1f0e1d;
-  --map-road-major: #5c5330;
-  --map-water: #1c0d1a;
-  --map-label: #deedf2;
-}
-
-@utility type-label-small {
-  font-family: var(--font-dm-mono);
-  font-size: var(--text-label-small);
-  font-weight: 400;
-  line-height: var(--text-label-small--line-height);
-  letter-spacing: 0;
-}
-
-@utility type-body-medium {
-  font-family: var(--font-special);
-  font-size: var(--text-body-medium);
-  font-weight: 400;
-  line-height: var(--text-body-medium--line-height);
-  letter-spacing: 0;
-}
-
-@utility type-body-large {
-  font-family: var(--font-special);
-  font-size: var(--text-body-large);
-  font-weight: 400;
-  line-height: var(--text-body-large--line-height);
-  letter-spacing: 0.025em;
-}
-
-@utility type-heading-medium {
-  font-family: var(--font-special);
-  font-size: var(--text-heading-medium);
-  font-weight: 500;
-  line-height: var(--text-heading-medium--line-height);
-  letter-spacing: 0;
-}
-
-@utility type-display-medium {
-  font-family: var(--font-special-condensed);
-  font-size: var(--text-display-medium);
-  font-weight: 400;
-  line-height: var(--text-display-medium--line-height);
-  letter-spacing: 0;
-}
-
 @layer base {
-  * {
-    @apply border-border outline-ring/50;
+  html {
+    color-scheme: light;
   }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  /* Kill the browser's blue focus ring. Keyboard focus gets a 3px ring-colored
+     outline that follows the element's radius — same weight as form controls.
+     DS components that already use `outline-none` + `ring-3` keep that treatment. */
+  :focus {
+    outline: none;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--ring);
+    outline-offset: 0;
+  }
+
+  canvas:focus,
+  canvas:focus-visible {
+    outline: none;
+  }
+
   /* Base type lives on body so the root keeps a 16px rem basis for Tailwind sizing. */
   body {
     @apply bg-background text-foreground;
@@ -217,55 +46,4 @@
     line-height: 1.25rem;
     letter-spacing: 0;
   }
-}
-
-/* MapLibre chrome; isolate so map layers stay under app overlays. */
-.pickup-map,
-.maplibregl-map {
-  background: var(--map-ground);
-  font-family: inherit;
-  font-size: inherit;
-  font-weight: inherit;
-  line-height: inherit;
-  letter-spacing: inherit;
-  isolation: isolate;
-  outline: none;
-}
-
-/* A map stays out of sight until it has painted, then fades in as one piece.
-   MapLibre writes its own inline opacity on the marker, so the pin inside it
-   is what waits. The browse map's stickers take this fade over with the
-   flight that deals them out of the loading reel. */
-.pickup-map .maplibregl-canvas,
-.pickup-map .maplibregl-control-container,
-.pickup-map .maplibregl-marker > * {
-  transition: opacity 160ms ease-out;
-}
-
-.pickup-map[data-map-ready="false"] .maplibregl-canvas,
-.pickup-map[data-map-ready="false"] .maplibregl-control-container,
-.pickup-map[data-map-ready="false"] .maplibregl-marker > * {
-  opacity: 0;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .pickup-map .maplibregl-canvas,
-  .pickup-map .maplibregl-control-container,
-  .pickup-map .maplibregl-marker > * {
-    transition: none;
-  }
-}
-
-.maplibregl-ctrl-attrib {
-  background: color-mix(in oklch, var(--background), transparent 15%) !important;
-  color: var(--muted-foreground);
-}
-
-.maplibregl-ctrl-attrib a {
-  color: var(--muted-foreground);
-}
-
-.maplibregl-marker {
-  background: none;
 }
