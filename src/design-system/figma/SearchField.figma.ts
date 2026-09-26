@@ -1,5 +1,5 @@
-// url=https://www.figma.com/design/QL2ziCPwTmHCUqlQCmhi5t/branch/YJrdzzXXVZsiUisefHqwFp/Pickup---Brand?node-id=2338-8905
-// source=src/design-system/components/search-field.tsx
+// url=https://www.figma.com/design/QL2ziCPwTmHCUqlQCmhi5t/Pickup---Brand?node-id=2338-8905
+// source=https://github.com/figma/screentime-pickup/blob/main/src/design-system/components/search-field.tsx
 // component=SearchField
 import figma from 'figma'
 const instance = figma.selectedInstance

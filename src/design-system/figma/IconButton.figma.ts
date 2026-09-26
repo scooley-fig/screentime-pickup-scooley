@@ -1,5 +1,5 @@
-// url=https://www.figma.com/design/QL2ziCPwTmHCUqlQCmhi5t/branch/YJrdzzXXVZsiUisefHqwFp/Pickup---Brand?node-id=66-455
-// source=src/design-system/components/icon-button.tsx
+// url=https://www.figma.com/design/QL2ziCPwTmHCUqlQCmhi5t/Pickup---Brand?node-id=66-455
+// source=https://github.com/figma/screentime-pickup/blob/main/src/design-system/components/icon-button.tsx
 // component=IconButton
 import figma from 'figma'
 const instance = figma.selectedInstance
@@ -23,6 +23,7 @@ const state = instance.getEnum('State', {
   Focus: 'focus',
   Disabled: 'disabled',
 })
+instance.getInstanceSwap('Icon')
 
 export default {
   example: figma.code`<IconButton variant="${variant}" size="${size}" icon={HeartIcon} aria-label="Icon button" ${state === 'disabled' ? 'disabled' : ''} />`,

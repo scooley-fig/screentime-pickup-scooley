@@ -1,5 +1,5 @@
-// url=https://www.figma.com/design/QL2ziCPwTmHCUqlQCmhi5t/branch/YJrdzzXXVZsiUisefHqwFp/Pickup---Brand?node-id=66-332
-// source=src/design-system/components/button.tsx
+// url=https://www.figma.com/design/QL2ziCPwTmHCUqlQCmhi5t/Pickup---Brand?node-id=66-332
+// source=https://github.com/figma/screentime-pickup/blob/main/src/design-system/components/button.tsx
 // component=Button
 import figma from 'figma'
 const instance = figma.selectedInstance
