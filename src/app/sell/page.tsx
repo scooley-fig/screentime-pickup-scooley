@@ -5,20 +5,32 @@ import { useState } from "react";
 import { PlusIcon } from "@heroicons/react/24/outline";
 
 import { PageHeader } from "@/components/page-header";
-import { PageContainer } from "@/design-system";
-import { StickyActionBar } from "@/design-system";
-import { Button } from "@/design-system";
-import { Input } from "@/design-system";
-import { Label } from "@/design-system";
 import {
+  Button,
+  Field,
+  FieldContent,
+  FieldDescription,
+  FieldGroup,
+  FieldLabel,
+  FieldLegend,
+  FieldSet,
+  FieldTitle,
+  Input,
+  InputGroup,
+  InputGroupAddon,
+  InputGroupInput,
+  InputGroupText,
+  PageContainer,
   Select,
   SelectContent,
+  SelectGroup,
   SelectItem,
   SelectTrigger,
   SelectValue,
+  StickyActionBar,
+  Switch,
+  Textarea,
 } from "@/design-system";
-import { Switch } from "@/design-system";
-import { Textarea } from "@/design-system";
 import { STOCK_IMAGES } from "@/lib/data/items";
 import { NEIGHBORHOOD_NAMES } from "@/lib/data/neighborhoods";
 import { useStore } from "@/lib/store";
@@ -41,8 +53,11 @@ export default function SellPage() {
   const [draft, setDraft] = useState<Draft>(EMPTY);
   const [submitted, setSubmitted] = useState(false);
 
+  const titleValid = draft.title.trim().length > 2;
   const priceValid = Number(draft.price) > 0;
-  const valid = draft.title.trim().length > 2 && priceValid;
+  const valid = titleValid && priceValid;
+  const titleInvalid = submitted && !titleValid;
+  const priceInvalid = submitted && !priceValid;
 
   function set<K extends keyof Draft>(key: K, value: Draft[K]) {
     setDraft((d) => ({ ...d, [key]: value }));
@@ -64,10 +79,10 @@ export default function SellPage() {
       className="pb-32 md:pb-10"
     >
       <PageHeader title="Sell an item" />
-      <div className="space-y-8 px-4 pb-8 md:px-6">
-        <section className="space-y-4">
+      <FieldGroup className="px-4 pb-8 md:px-6">
+        <section className="flex flex-col gap-2">
           <div className="flex items-center justify-between">
-            <Label className="font-medium">Add Photos</Label>
+            <h2 className="font-medium">Add Photos</h2>
             <span className="type-label-small">(Up to 8)</span>
           </div>
           <div className="-mx-4 flex gap-3 overflow-x-auto px-4 pb-1 md:-mx-6 md:px-6">
@@ -82,23 +97,23 @@ export default function SellPage() {
           </div>
         </section>
 
-        <section className="space-y-4">
-          <Label htmlFor="title" className="font-medium">
+        <Field data-invalid={titleInvalid}>
+          <FieldLabel htmlFor="title" className="font-medium">
             Item name
-          </Label>
+          </FieldLabel>
           <Input
             id="title"
             value={draft.title}
             onChange={(e) => set("title", e.target.value)}
             placeholder="Name"
-            aria-invalid={submitted && draft.title.trim().length <= 2}
+            aria-invalid={titleInvalid}
           />
-        </section>
+        </Field>
 
-        <section className="space-y-4">
-          <Label htmlFor="neighborhood" className="font-medium">
+        <Field>
+          <FieldLabel htmlFor="neighborhood" className="font-medium">
             Location
-          </Label>
+          </FieldLabel>
           <Select
             value={draft.neighborhood}
             onValueChange={(value) => set("neighborhood", value)}
@@ -107,24 +122,23 @@ export default function SellPage() {
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
-              {NEIGHBORHOOD_NAMES.map((neighborhood) => (
-                <SelectItem key={neighborhood} value={neighborhood}>
-                  {neighborhood}
-                </SelectItem>
-              ))}
+              <SelectGroup>
+                {NEIGHBORHOOD_NAMES.map((neighborhood) => (
+                  <SelectItem key={neighborhood} value={neighborhood}>
+                    {neighborhood}
+                  </SelectItem>
+                ))}
+              </SelectGroup>
             </SelectContent>
           </Select>
-        </section>
+        </Field>
 
-        <section className="space-y-4">
-          <Label htmlFor="price" className="font-medium">
+        <Field data-invalid={priceInvalid}>
+          <FieldLabel htmlFor="price" className="font-medium">
             Pricing
-          </Label>
-          <div className="relative">
-            <span className="absolute top-1/2 left-4 -translate-y-1/2 text-foreground">
-              ₹
-            </span>
-            <Input
+          </FieldLabel>
+          <InputGroup>
+            <InputGroupInput
               id="price"
               value={draft.price}
               onChange={(e) =>
@@ -132,15 +146,17 @@ export default function SellPage() {
               }
               inputMode="decimal"
               placeholder="0"
-              className="pl-8"
-              aria-invalid={submitted && !priceValid}
+              aria-invalid={priceInvalid}
             />
-          </div>
-        </section>
+            <InputGroupAddon>
+              <InputGroupText>₹</InputGroupText>
+            </InputGroupAddon>
+          </InputGroup>
+        </Field>
 
-        <section className="space-y-4">
-          <Label className="font-medium">Product Details</Label>
-          <div className="space-y-4">
+        <FieldSet>
+          <FieldLegend variant="label">Product Details</FieldLegend>
+          <FieldGroup className="gap-4">
             <Select
               value={draft.category}
               onValueChange={(value) =>
@@ -151,11 +167,13 @@ export default function SellPage() {
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                {CATEGORIES.map((category) => (
-                  <SelectItem key={category} value={category}>
-                    {category}
-                  </SelectItem>
-                ))}
+                <SelectGroup>
+                  {CATEGORIES.map((category) => (
+                    <SelectItem key={category} value={category}>
+                      {category}
+                    </SelectItem>
+                  ))}
+                </SelectGroup>
               </SelectContent>
             </Select>
 
@@ -169,11 +187,13 @@ export default function SellPage() {
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                {CONDITIONS.map((condition) => (
-                  <SelectItem key={condition} value={condition}>
-                    {condition}
-                  </SelectItem>
-                ))}
+                <SelectGroup>
+                  {CONDITIONS.map((condition) => (
+                    <SelectItem key={condition} value={condition}>
+                      {condition}
+                    </SelectItem>
+                  ))}
+                </SelectGroup>
               </SelectContent>
             </Select>
             <Textarea
@@ -183,33 +203,33 @@ export default function SellPage() {
               placeholder="Description"
               rows={3}
             />
-          </div>
-        </section>
+          </FieldGroup>
+        </FieldSet>
 
-        <section className="flex items-start justify-between gap-4 rounded-xl border bg-background p-4">
-          <div className="space-y-2">
-            <Label htmlFor="delivery" className="font-medium">
-              Offer Delivery
-            </Label>
-            <p className="max-w-72 text-muted-foreground">
-              A neighbor collects it from you and takes it to the buyer.
-            </p>
-          </div>
-          <Switch
-            id="delivery"
-            size="sm"
-            checked={draft.deliveryAvailable}
-            onCheckedChange={(checked) => set("deliveryAvailable", checked)}
-            className="mt-0.5 w-11"
-          />
-        </section>
+        <FieldLabel htmlFor="delivery">
+          <Field orientation="horizontal">
+            <FieldContent>
+              <FieldTitle>Offer Delivery</FieldTitle>
+              <FieldDescription className="max-w-72">
+                A neighbor collects it from you and takes it to the buyer.
+              </FieldDescription>
+            </FieldContent>
+            <Switch
+              id="delivery"
+              size="sm"
+              checked={draft.deliveryAvailable}
+              onCheckedChange={(checked) => set("deliveryAvailable", checked)}
+              className="w-11"
+            />
+          </Field>
+        </FieldLabel>
 
         <div className="hidden md:block">
           <Button type="submit" className="w-full">
             Post listing
           </Button>
         </div>
-      </div>
+      </FieldGroup>
 
       <StickyActionBar>
         <Button type="submit" className="w-full">

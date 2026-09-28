@@ -3,7 +3,10 @@
 import * as React from "react"
 import { Select as SelectPrimitive } from "radix-ui"
 
-import { fieldVariants, type FieldVariant } from "@/design-system/components/field"
+import {
+  inputSurfaceVariants,
+  type InputSurfaceVariant,
+} from "@/design-system/components/input-surface-variants"
 import { cn } from "@/lib/utils"
 import { CheckIcon } from "@heroicons/react/24/outline"
 import { ChevronDownIcon } from "@heroicons/react/20/solid"
@@ -45,7 +48,7 @@ function SelectTrigger({
   ...props
 }: React.ComponentProps<typeof SelectPrimitive.Trigger> & {
   size?: "default" | "compact"
-  variant?: FieldVariant
+  variant?: InputSurfaceVariant
 }) {
   return (
     <SelectPrimitive.Trigger
@@ -54,7 +57,7 @@ function SelectTrigger({
       data-variant={variant}
       className={cn(
         "flex w-fit items-center justify-between gap-2 rounded-lg border border-transparent px-4 whitespace-nowrap transition-[color,background-color] outline-none select-none hover:bg-card-hover focus-visible:border-transparent focus-visible:ring-3 focus-visible:ring-ring disabled:cursor-not-allowed disabled:bg-interaction-subtle disabled:text-muted-foreground disabled:backdrop-blur-sm aria-invalid:border-transparent aria-invalid:ring-3 aria-invalid:ring-destructive data-placeholder:text-muted-foreground data-[size=default]:h-control data-[size=compact]:h-control-compact *:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-2 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
-        fieldVariants[variant],
+        inputSurfaceVariants[variant],
         className
       )}
       {...props}

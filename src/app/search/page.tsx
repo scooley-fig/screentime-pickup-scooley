@@ -8,7 +8,12 @@ import {
   MagnifyingGlassMinusIcon,
 } from "@heroicons/react/24/outline";
 
-import { Button, EmptyState, PageContainer, SearchField } from "@/design-system";
+import {
+  Button,
+  EmptyState,
+  PageContainer,
+  SearchField,
+} from "@/design-system";
 import { ItemCard } from "@/components/item-card";
 import { PageHeader } from "@/components/page-header";
 import { searchItems } from "@/lib/browse";
@@ -92,7 +97,7 @@ export default function SearchPage() {
       ) : results.length === 0 ? (
         <EmptyState
           icon={MagnifyingGlassMinusIcon}
-          title={`No results for "${query.trim()}"`}
+          title={`No results for “${query.trim()}”`}
           description="Check the spelling, or browse by category to see everything listed nearby."
           action={
             <Button asChild>

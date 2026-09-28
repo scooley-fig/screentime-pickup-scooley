@@ -10,6 +10,7 @@ import {
   ColorSchemeSync,
 } from "@/components/color-scheme";
 import { AppShell } from "@/components/app-shell";
+import { TooltipProvider } from "@/design-system";
 
 import "maplibre-gl/dist/maplibre-gl.css";
 import "./globals.css";
@@ -68,8 +69,10 @@ export default function RootLayout({
       </head>
       <body className="relative flex h-dvh flex-col overflow-hidden bg-background text-foreground">
         <ColorSchemeSync />
-        <AppShell>{children}</AppShell>
-        {sheet}
+        <TooltipProvider>
+          <AppShell>{children}</AppShell>
+          {sheet}
+        </TooltipProvider>
       </body>
     </html>
   );

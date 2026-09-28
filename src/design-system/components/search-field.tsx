@@ -6,20 +6,29 @@ import {
   XMarkIcon,
 } from "@heroicons/react/24/outline";
 
-import { type FieldVariant } from "@/design-system/components/field";
-import { IconButton } from "@/design-system/components/icon-button";
-import { Input } from "@/design-system/components/input";
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupButton,
+  InputGroupInput,
+} from "@/design-system/components/input-group";
+import { type InputSurfaceVariant } from "@/design-system/components/input-surface-variants";
 import { cn } from "@/lib/utils";
 
-type SearchFieldProps = Omit<React.ComponentProps<"input">, "type"> & {
-  variant?: FieldVariant;
-  onClear?: () => void;
+type SearchFieldProps = Omit<
+  React.ComponentProps<"input">,
+  "defaultValue" | "onChange" | "type" | "value"
+> & {
+  value: string;
+  onChange: React.ChangeEventHandler<HTMLInputElement>;
+  onClear: () => void;
+  variant?: InputSurfaceVariant;
   clearLabel?: string;
 };
 
 /**
- * A text field with pill corners, a leading search icon, and a clear button
- * that appears once there is a value.
+ * A pill InputGroup with a leading search icon and a clear button that
+ * becomes available once there is a value. The parent owns search state.
  */
 export function SearchField({
   className,
@@ -27,58 +36,42 @@ export function SearchField({
   onClear,
   clearLabel = "Clear search",
   value,
-  defaultValue,
   disabled,
   onChange,
   ...props
 }: SearchFieldProps) {
-  const isControlled = value !== undefined;
-  const [uncontrolledValue, setUncontrolledValue] = React.useState(
-    () => (typeof defaultValue === "string" ? defaultValue : ""),
-  );
-  const currentValue = isControlled ? String(value ?? "") : uncontrolledValue;
-  const showClear = !disabled && currentValue.length > 0;
-
-  function handleChange(event: React.ChangeEvent<HTMLInputElement>) {
-    if (!isControlled) setUncontrolledValue(event.target.value);
-    onChange?.(event);
-  }
-
-  function handleClear() {
-    if (!isControlled) setUncontrolledValue("");
-    onClear?.();
-    onChange?.({
-      target: { value: "" },
-      currentTarget: { value: "" },
-    } as React.ChangeEvent<HTMLInputElement>);
-  }
+  const showClear = !disabled && value.length > 0;
 
   return (
-    <div data-slot="search-field" className={cn("relative w-full", className)}>
-      <MagnifyingGlassIcon
-        aria-hidden
-        className="pointer-events-none absolute top-1/2 left-4 z-10 size-icon -translate-y-1/2 text-muted-foreground"
-      />
-      <Input
+    <InputGroup
+      data-slot="search-field"
+      variant={variant}
+      className={cn("rounded-full", className)}
+    >
+      <InputGroupInput
         {...props}
         type="search"
-        variant={variant}
-        value={currentValue}
+        value={value}
         disabled={disabled}
-        onChange={handleChange}
-        className="rounded-full pr-12 pl-12 [&::-webkit-search-cancel-button]:hidden"
+        onChange={onChange}
+        className="[&::-webkit-search-cancel-button]:hidden"
       />
-      {showClear && (
-        <IconButton
-          type="button"
-          size="compact"
-          variant="ghost"
-          icon={XMarkIcon}
+      <InputGroupAddon>
+        <MagnifyingGlassIcon aria-hidden />
+      </InputGroupAddon>
+      <InputGroupAddon align="inline-end">
+        <InputGroupButton
+          size="icon-compact"
           aria-label={clearLabel}
-          onClick={handleClear}
-          className="absolute inset-y-0 right-2 z-10 my-auto"
-        />
-      )}
-    </div>
+          aria-hidden={!showClear}
+          disabled={!showClear}
+          tabIndex={showClear ? 0 : -1}
+          onClick={onClear}
+          className={cn(!showClear && "invisible")}
+        >
+          <XMarkIcon aria-hidden />
+        </InputGroupButton>
+      </InputGroupAddon>
+    </InputGroup>
   );
 }

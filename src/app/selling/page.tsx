@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState, type ReactNode } from "react";
+import { type ReactNode } from "react";
 import {
   ArchiveBoxIcon,
   PlusIcon,
@@ -9,36 +9,35 @@ import {
   TruckIcon,
 } from "@heroicons/react/24/outline";
 
-import { EmptyState } from "@/design-system";
-import { PageContainer } from "@/design-system";
-import { PageHeader } from "@/components/page-header";
 import {
+  Badge,
+  Button,
+  EmptyState,
+  IconButton,
+  PageContainer,
+  Skeleton,
   SummaryCard,
   SummaryCardBody,
   SummaryCardImage,
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
 } from "@/design-system";
-import { Button } from "@/design-system";
-import { Badge } from "@/design-system";
-import { IconButton } from "@/design-system";
-import { Skeleton } from "@/design-system";
+import { PageHeader } from "@/components/page-header";
 import { formatPrice } from "@/lib/geo";
 import { formatRelativeTime } from "@/lib/time";
 import { useHydrated, useStore } from "@/lib/store";
 import type { Item } from "@/lib/types";
-import { cn } from "@/lib/utils";
-
-type ListingTab = "active" | "sold";
 
 export default function SellingPage() {
   const hydrated = useHydrated();
   const listings = useStore((s) => s.listings);
   const markSold = useStore((s) => s.markSold);
   const removeListing = useStore((s) => s.removeListing);
-  const [tab, setTab] = useState<ListingTab>("active");
 
   const active = listings.filter((l) => l.status === "active");
   const sold = listings.filter((l) => l.status === "sold");
-  const shown = tab === "active" ? active : sold;
 
   return (
     <PageContainer className="pb-10">
@@ -51,109 +50,101 @@ export default function SellingPage() {
           </IconButton>
         }
       />
-      <div className="sticky top-browse-header z-10 bg-background/95 px-4 py-4 backdrop-blur md:px-6">
-        <nav aria-label="Listing status" className="flex">
-          <TabButton
-            active={tab === "active"}
-            count={hydrated ? active.length : undefined}
-            onClick={() => setTab("active")}
-          >
-            Active
-          </TabButton>
-          <TabButton
-            active={tab === "sold"}
-            count={hydrated ? sold.length : undefined}
-            onClick={() => setTab("sold")}
-          >
-            Sold
-          </TabButton>
-        </nav>
-      </div>
-
-      {!hydrated ? (
-        <div className="flex flex-col gap-4 p-4 md:px-6">
-          {Array.from({ length: 3 }).map((_, i) => (
-            <Skeleton key={i} className="h-24 rounded-xl" />
-          ))}
+      <Tabs defaultValue="active" className="gap-0">
+        <div className="sticky top-browse-header z-10 bg-background/95 px-4 py-4 backdrop-blur md:px-6">
+          <TabsList aria-label="Listing status">
+            <TabsTrigger value="active" className="group/tab">
+              Active
+              {hydrated && <TabCount>{active.length}</TabCount>}
+            </TabsTrigger>
+            <TabsTrigger value="sold" className="group/tab">
+              Sold
+              {hydrated && <TabCount>{sold.length}</TabCount>}
+            </TabsTrigger>
+          </TabsList>
         </div>
-      ) : shown.length === 0 ? (
-        tab === "active" ? (
-          <EmptyState
-            icon={TagIcon}
-            title="No active listings"
-            description="Post something from around the house and offer delivery so buyers across town can take it."
-            action={
-            <Button asChild>
-              <Link href="/sell">List an item</Link>
-            </Button>
-          }
+        <TabsContent value="active">
+          <ListingPanel
+            hydrated={hydrated}
+            items={active}
+            empty={
+              <EmptyState
+                icon={TagIcon}
+                title="No active listings"
+                description="Post something from around the house and offer delivery so buyers across town can take it."
+                action={
+                  <Button asChild>
+                    <Link href="/sell">List an item</Link>
+                  </Button>
+                }
+              />
+            }
+            onMarkSold={markSold}
+            onRemove={removeListing}
           />
-        ) : (
-          <EmptyState
-            icon={ArchiveBoxIcon}
-            title="Nothing sold yet"
-            description="Once a buyer takes one of your listings it moves here with the final price."
+        </TabsContent>
+        <TabsContent value="sold">
+          <ListingPanel
+            hydrated={hydrated}
+            items={sold}
+            empty={
+              <EmptyState
+                icon={ArchiveBoxIcon}
+                title="Nothing sold yet"
+                description="Once a buyer takes one of your listings it moves here with the final price."
+              />
+            }
           />
-        )
-      ) : (
-        <ul className="flex flex-col gap-4 p-4 md:px-6">
-          {shown.map((item) => (
-            <ListingRow
-              key={item.id}
-              item={item}
-              onMarkSold={
-                tab === "active" ? () => markSold(item.id) : undefined
-              }
-              onRemove={
-                tab === "active" ? () => removeListing(item.id) : undefined
-              }
-            />
-          ))}
-        </ul>
-      )}
+        </TabsContent>
+      </Tabs>
     </PageContainer>
   );
 }
 
-function TabButton({
-  active,
-  count,
-  onClick,
-  children,
-}: {
-  active: boolean;
-  count?: number;
-  onClick: () => void;
-  children: ReactNode;
-}) {
+function TabCount({ children }: { children: ReactNode }) {
   return (
-    <Button
-      type="button"
-      size="compact"
-      variant={active ? "overlay" : "ghost"}
-      aria-pressed={active}
-      onClick={onClick}
-      className={cn(
-        active ? undefined : "text-muted-foreground",
-        // Match left padding to the badge so the count sits concentric
-        // with the pill instead of leaving extra space on the right.
-        count != null && "pr-1.5",
-      )}
-    >
+    <Badge className="size-5 justify-center rounded-full bg-muted-foreground px-0 tabular-nums text-background group-data-active/tab:bg-primary group-data-active/tab:text-primary-foreground">
       {children}
-      {count != null && (
-        <Badge
-          className={cn(
-            "size-5 justify-center rounded-full px-0 tabular-nums",
-            active
-              ? "bg-primary text-primary-foreground"
-              : "bg-muted-foreground text-background",
-          )}
-        >
-          {count}
-        </Badge>
-      )}
-    </Button>
+    </Badge>
+  );
+}
+
+function ListingPanel({
+  hydrated,
+  items,
+  empty,
+  onMarkSold,
+  onRemove,
+}: {
+  hydrated: boolean;
+  items: Item[];
+  empty: ReactNode;
+  onMarkSold?: (id: string) => void;
+  onRemove?: (id: string) => void;
+}) {
+  if (!hydrated) {
+    return (
+      <div className="flex flex-col gap-4 p-4 md:px-6">
+        {Array.from({ length: 3 }).map((_, i) => (
+          <Skeleton key={i} className="h-24 rounded-xl" />
+        ))}
+      </div>
+    );
+  }
+
+  if (items.length === 0) return empty;
+
+  return (
+    <ul className="flex flex-col gap-4 p-4 md:px-6">
+      {items.map((item) => (
+        <ListingRow
+          key={item.id}
+          item={item}
+          onMarkSold={onMarkSold ? () => onMarkSold(item.id) : undefined}
+          onRemove={onRemove ? () => onRemove(item.id) : undefined}
+        />
+      ))}
+    </ul>
   );
 }
 
@@ -176,7 +167,7 @@ function ListingRow({
             backgroundColor={item.backgroundColor}
           />
         </Link>
-        <SummaryCardBody className="flex flex-col gap-2 space-y-0">
+        <SummaryCardBody className="gap-2">
           <Link
             href={`/item/${item.id}`}
             className="flex min-w-0 flex-col gap-2"

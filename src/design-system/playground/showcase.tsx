@@ -3,11 +3,22 @@
 import { useState } from "react";
 import {
   ArrowRightIcon,
+  ExclamationTriangleIcon,
   HeartIcon,
+  InformationCircleIcon,
   ShoppingBagIcon,
 } from "@heroicons/react/24/outline";
 
 import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+  Alert,
+  AlertDescription,
+  AlertTitle,
+  Avatar,
+  AvatarFallback,
   Badge,
   Button,
   Card,
@@ -15,15 +26,40 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
+  Empty,
+  EmptyContent,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyMedia,
   EmptyState,
+  EmptyTitle,
+  Checkbox,
+  Field,
+  FieldContent,
+  FieldDescription,
+  FieldGroup,
+  FieldLabel,
+  FieldTitle,
   IconButton,
   Input,
-  Label,
+  InputGroup,
+  InputGroupAddon,
+  InputGroupInput,
+  InputGroupText,
   PickupLogo,
+  Popover,
+  PopoverContent,
+  PopoverDescription,
+  PopoverHeader,
+  PopoverTitle,
+  PopoverTrigger,
   ProgressIndicator,
+  RadioGroup,
+  RadioGroupItem,
   SearchField,
   Select,
   SelectContent,
+  SelectGroup,
   SelectItem,
   SelectTrigger,
   SelectValue,
@@ -34,8 +70,11 @@ import {
   SummaryCardImage,
   Switch,
   Textarea,
-  UserAvatar,
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
 } from "@/design-system";
+import { initialsFromName } from "@/lib/utils";
 
 const RAMP_SWATCHES: Record<string, Record<number, string>> = {
   plum: {
@@ -185,7 +224,6 @@ function Swatch({
 
 export function DesignSystemShowcase() {
   const [query, setQuery] = useState("teak");
-  const [invalidQuery, setInvalidQuery] = useState("teak");
   const [outlineQuery, setOutlineQuery] = useState("teak");
 
   return (
@@ -206,10 +244,9 @@ export function DesignSystemShowcase() {
           browse chrome) live in app CSS.
         </p>
         <p className="text-muted-foreground">
-          Public components: Badge, Button, Card, Dialog, IconButton, Input,
-          Label, ProgressIndicator, SearchField, Select, Separator, Sheet,
-          Skeleton, Switch, Tabs, Textarea. Patterns: EmptyState, PageContainer,
-          PickupLogo, StickyActionBar, SummaryCard, UserAvatar.
+          This reference focuses on the primitives agents should reach for
+          first: form controls, disclosure, lightweight overlays, feedback,
+          loading, and a small set of Pickup compositions.
         </p>
       </header>
 
@@ -220,13 +257,13 @@ export function DesignSystemShowcase() {
               <p className="type-label-small text-muted-foreground">{name}</p>
               <div className="grid grid-cols-6 gap-2 md:grid-cols-11">
                 {Object.entries(RAMP_SWATCHES[family]).map(([step, swatch]) => (
-                  <div key={step} className="flex flex-col gap-2">
-                    <div className={`h-12 rounded-sm ring-1 ring-border ${swatch}`} />
-                    <span className="type-label-small text-muted-foreground">
-                      {step}
-                    </span>
-                  </div>
-                ))}
+                    <div key={step} className="flex flex-col gap-2">
+                      <div className={`h-12 rounded-sm ring-1 ring-border ${swatch}`} />
+                      <span className="type-label-small text-muted-foreground">
+                        {step}
+                      </span>
+                    </div>
+                  ))}
               </div>
             </div>
           ))}
@@ -400,11 +437,50 @@ export function DesignSystemShowcase() {
       </Section>
 
       <Section title="Fields">
-        <div className="flex max-w-md flex-col gap-4">
-          <div className="flex flex-col gap-2">
-            <Label htmlFor="ds-title">Title</Label>
+        <FieldGroup className="max-w-md gap-4">
+          <Field>
+            <FieldLabel htmlFor="ds-title">Title</FieldLabel>
             <Input id="ds-title" defaultValue="Teak side table" />
-          </div>
+          </Field>
+          <Field data-invalid>
+            <FieldLabel htmlFor="ds-price">Price</FieldLabel>
+            <InputGroup>
+              <InputGroupInput id="ds-price" placeholder="0" aria-invalid />
+              <InputGroupAddon>
+                <InputGroupText>₹</InputGroupText>
+              </InputGroupAddon>
+            </InputGroup>
+            <FieldDescription>Enter a price above zero.</FieldDescription>
+          </Field>
+          <RadioGroup defaultValue="delivery" aria-label="Fulfillment" className="gap-4">
+            <FieldLabel htmlFor="ds-delivery">
+              <Field orientation="horizontal">
+                <RadioGroupItem value="delivery" id="ds-delivery" />
+                <FieldContent>
+                  <FieldTitle>Delivery</FieldTitle>
+                  <FieldDescription>A neighbor brings it to you.</FieldDescription>
+                </FieldContent>
+              </Field>
+            </FieldLabel>
+            <FieldLabel htmlFor="ds-pickup">
+              <Field orientation="horizontal">
+                <RadioGroupItem value="pickup" id="ds-pickup" />
+                <FieldContent>
+                  <FieldTitle>Pick it up myself</FieldTitle>
+                  <FieldDescription>Meet the seller nearby.</FieldDescription>
+                </FieldContent>
+              </Field>
+            </FieldLabel>
+          </RadioGroup>
+          <Field orientation="horizontal">
+            <Checkbox id="ds-checkbox" defaultChecked />
+            <FieldContent>
+              <FieldLabel htmlFor="ds-checkbox">Include delivery updates</FieldLabel>
+              <FieldDescription>
+                Send a notification when the courier is nearby.
+              </FieldDescription>
+            </FieldContent>
+          </Field>
           <SearchField
             value={query}
             onChange={(e) => setQuery(e.target.value)}
@@ -412,22 +488,15 @@ export function DesignSystemShowcase() {
             placeholder="Search"
             aria-label="Search"
           />
-          <SearchField
-            value={invalidQuery}
-            onChange={(e) => setInvalidQuery(e.target.value)}
-            onClear={() => setInvalidQuery("")}
-            placeholder="Search"
-            aria-label="Invalid search"
-            aria-invalid
-          />
-          <SearchField disabled placeholder="Search" aria-label="Disabled search" />
           <Select defaultValue="good">
             <SelectTrigger aria-label="Condition">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="good">Good</SelectItem>
-              <SelectItem value="fair">Fair</SelectItem>
+              <SelectGroup>
+                <SelectItem value="good">Good</SelectItem>
+                <SelectItem value="fair">Fair</SelectItem>
+              </SelectGroup>
             </SelectContent>
           </Select>
           <Textarea defaultValue="Picked up in Indiranagar." />
@@ -437,15 +506,17 @@ export function DesignSystemShowcase() {
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="good">Good</SelectItem>
+              <SelectGroup>
+                <SelectItem value="good">Good</SelectItem>
+              </SelectGroup>
             </SelectContent>
           </Select>
           <Textarea disabled defaultValue="Disabled notes" />
+          <Field orientation="horizontal">
+            <Switch id="ds-switch" defaultChecked />
+            <FieldLabel htmlFor="ds-switch">Delivery available</FieldLabel>
+          </Field>
           <div className="flex flex-wrap items-center gap-4">
-            <div className="flex items-center gap-2">
-              <Switch id="ds-switch" defaultChecked />
-              <Label htmlFor="ds-switch">Delivery available</Label>
-            </div>
             <Switch aria-label="Off" />
             <Switch size="sm" defaultChecked aria-label="Small on" />
             <Switch size="sm" aria-label="Small off" />
@@ -475,8 +546,10 @@ export function DesignSystemShowcase() {
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="good">Good</SelectItem>
-                <SelectItem value="fair">Fair</SelectItem>
+                <SelectGroup>
+                  <SelectItem value="good">Good</SelectItem>
+                  <SelectItem value="fair">Fair</SelectItem>
+                </SelectGroup>
               </SelectContent>
             </Select>
             <Textarea
@@ -484,6 +557,74 @@ export function DesignSystemShowcase() {
               defaultValue="Picked up in Indiranagar."
             />
           </div>
+        </FieldGroup>
+      </Section>
+
+      <Section title="Disclosure and overlays">
+        <div className="grid gap-8 md:grid-cols-2">
+          <Accordion
+            type="single"
+            collapsible
+            defaultValue="delivery"
+            className="max-w-md"
+          >
+            <AccordionItem value="delivery">
+              <AccordionTrigger>How does delivery work?</AccordionTrigger>
+              <AccordionContent>
+                A neighbor picks up the item and brings it across town.
+              </AccordionContent>
+            </AccordionItem>
+            <AccordionItem value="pickup">
+              <AccordionTrigger>Can I pick it up myself?</AccordionTrigger>
+              <AccordionContent>
+                Yes. Arrange a time with the seller and meet nearby.
+              </AccordionContent>
+            </AccordionItem>
+          </Accordion>
+          <div className="flex items-start gap-4">
+            <Popover>
+              <PopoverTrigger asChild>
+                <Button variant="outline">Delivery details</Button>
+              </PopoverTrigger>
+              <PopoverContent>
+                <PopoverHeader>
+                  <PopoverTitle>Pickup window</PopoverTitle>
+                  <PopoverDescription>
+                    Today between 4pm and 6pm
+                  </PopoverDescription>
+                </PopoverHeader>
+              </PopoverContent>
+            </Popover>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <IconButton
+                  variant="ghost"
+                  icon={InformationCircleIcon}
+                  aria-label="About pickup windows"
+                />
+              </TooltipTrigger>
+              <TooltipContent>Pickup windows are estimates.</TooltipContent>
+            </Tooltip>
+          </div>
+        </div>
+      </Section>
+
+      <Section title="Feedback">
+        <div className="grid gap-4 md:grid-cols-2">
+          <Alert>
+            <InformationCircleIcon aria-hidden />
+            <AlertTitle>Delivery is available</AlertTitle>
+            <AlertDescription>
+              A neighbor can bring this item to your address.
+            </AlertDescription>
+          </Alert>
+          <Alert variant="destructive">
+            <ExclamationTriangleIcon aria-hidden />
+            <AlertTitle>Address needed</AlertTitle>
+            <AlertDescription>
+              Add a drop-off address before continuing.
+            </AlertDescription>
+          </Alert>
         </div>
       </Section>
 
@@ -525,7 +666,9 @@ export function DesignSystemShowcase() {
             </CardContent>
           </Card>
           <div className="flex items-center gap-4">
-            <UserAvatar name="Priya Nair" />
+            <Avatar>
+              <AvatarFallback>{initialsFromName("Priya Nair")}</AvatarFallback>
+            </Avatar>
             <PickupLogo />
             <ProgressIndicator />
             <Skeleton className="h-8 w-32 rounded-lg" />
@@ -534,12 +677,28 @@ export function DesignSystemShowcase() {
       </Section>
 
       <Section title="Empty state">
-        <EmptyState
-          icon={ShoppingBagIcon}
-          title="Nothing here yet"
-          description="Compose the action in the app so this pattern stays free of routing."
-          action={<Button>Browse items</Button>}
-        />
+        <div className="grid gap-4 md:grid-cols-2">
+          <EmptyState
+            icon={ShoppingBagIcon}
+            title="Nothing here yet"
+            description="Save items to find them here later."
+            action={<Button>Browse items</Button>}
+          />
+          <Empty>
+            <EmptyHeader>
+              <EmptyMedia variant="icon">
+                <HeartIcon />
+              </EmptyMedia>
+              <EmptyTitle>Custom empty composition</EmptyTitle>
+              <EmptyDescription>
+                Use the slots directly when the structure needs to differ.
+              </EmptyDescription>
+            </EmptyHeader>
+            <EmptyContent>
+              <Button variant="outline">Learn more</Button>
+            </EmptyContent>
+          </Empty>
+        </div>
       </Section>
 
       <Section title="Sticky action">

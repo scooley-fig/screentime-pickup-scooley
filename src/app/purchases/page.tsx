@@ -3,16 +3,16 @@
 import Link from "next/link";
 import { ShoppingBagIcon } from "@heroicons/react/24/outline";
 
-import { EmptyState } from "@/design-system";
-import { PageContainer } from "@/design-system";
-import { PageHeader } from "@/components/page-header";
 import {
+  Button,
+  EmptyState,
+  PageContainer,
+  Skeleton,
   SummaryCard,
   SummaryCardBody,
   SummaryCardImage,
 } from "@/design-system";
-import { Button } from "@/design-system";
-import { Skeleton } from "@/design-system";
+import { PageHeader } from "@/components/page-header";
 import { useClock } from "@/lib/clock";
 import { progressFor, stageAt } from "@/lib/delivery";
 import { formatPrice } from "@/lib/geo";

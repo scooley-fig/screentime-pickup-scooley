@@ -15,10 +15,18 @@ const state = instance.getEnum('State', {
   Disabled: 'disabled',
 })
 const value = instance.getString('Value')
-const clear = instance.getBoolean('Clear')
+instance.getBoolean('Clear')
 
 export default {
-  example: figma.code`<SearchField variant="${variant}" ${clear ? `value="${value}" onClear={() => {}}` : `placeholder="${value}"`} aria-label="Search" ${state === 'invalid' ? 'aria-invalid' : ''} ${state === 'disabled' ? 'disabled' : ''} />`,
+  example: figma.code`<SearchField
+  variant="${variant}"
+  value="${value}"
+  onChange={() => {}}
+  onClear={() => {}}
+  aria-label="Search"
+  ${state === 'invalid' ? 'aria-invalid' : ''}
+  ${state === 'disabled' ? 'disabled' : ''}
+/>`,
   imports: ['import { SearchField } from "@pickup/design-system"'],
   id: 'search-field',
   metadata: { nestable: true },

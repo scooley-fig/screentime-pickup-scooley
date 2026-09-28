@@ -9,17 +9,20 @@ import {
 import { StarIcon as StarSolid } from "@heroicons/react/24/solid";
 
 import { ConditionBadge } from "@/components/condition-badge";
-import { EmptyState } from "@/design-system";
 import { ItemImage } from "@/components/item-image";
-import { UserAvatar } from "@/design-system";
 import { PinMap } from "@/components/map";
-import { PageContainer } from "@/design-system";
 import { PageHeader } from "@/components/page-header";
 import { SaveButton } from "@/components/save-button";
-import { StickyActionBar } from "@/design-system";
-import { Badge } from "@/design-system";
-import { Button } from "@/design-system";
-import { Separator } from "@/design-system";
+import {
+  Avatar,
+  AvatarFallback,
+  Badge,
+  Button,
+  EmptyState,
+  PageContainer,
+  Separator,
+  StickyActionBar,
+} from "@/design-system";
 import {
   HOME,
   SIZE_LABEL,
@@ -30,6 +33,7 @@ import {
 } from "@/lib/geo";
 import { formatRelativeTime } from "@/lib/time";
 import { findItem, useStore } from "@/lib/store";
+import { initialsFromName } from "@/lib/utils";
 
 export default function ItemPage() {
   const { id } = useParams<{ id: string }>();
@@ -43,7 +47,7 @@ export default function ItemPage() {
         <EmptyState
           icon={ArchiveBoxXMarkIcon}
           title="This listing is gone"
-          description="It may have been sold or taken down. There's plenty more nearby."
+          description="It may have been sold or taken down. There’s plenty more nearby."
           action={
             <Button asChild>
               <Link href="/">Browse items</Link>
@@ -83,10 +87,10 @@ export default function ItemPage() {
           )}
         </div>
 
-        <div className="space-y-6 p-4 md:p-0">
-          <div className="space-y-4">
+        <div className="flex flex-col gap-6 p-4 md:p-0">
+          <div className="flex flex-col items-start gap-4">
             <ConditionBadge condition={item.condition} />
-            <div className="space-y-1">
+            <div className="flex flex-col gap-1">
               <p className="text-foreground type-display-medium font-medium">
                 {formatPrice(item.price)}
               </p>
@@ -106,8 +110,10 @@ export default function ItemPage() {
           <Separator />
 
           <div className="flex items-center gap-4">
-            <UserAvatar name={item.seller.name} />
-            <div className="min-w-0 flex-1 space-y-1">
+            <Avatar aria-hidden>
+              <AvatarFallback>{initialsFromName(item.seller.name)}</AvatarFallback>
+            </Avatar>
+            <div className="flex min-w-0 flex-1 flex-col gap-1">
               <p className="font-medium">{item.seller.name}</p>
               <p className="flex items-center gap-2 text-muted-foreground type-label-small">
                 <StarSolid className="size-4 text-primary" />
@@ -123,7 +129,7 @@ export default function ItemPage() {
           {item.deliveryAvailable ? (
             <div className="flex gap-4 rounded-xl bg-card p-4">
               <TruckIcon className="size-icon shrink-0 text-primary" />
-              <div className="space-y-2">
+              <div className="flex flex-col gap-2">
                 <p className="font-medium">Delivery in 24-40 mins</p>
                 <p className="text-muted-foreground type-label-small">
                   {item.location.neighborhood} · {formatDistance(kilometres)} ·{" "}

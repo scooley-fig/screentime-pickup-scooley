@@ -5,18 +5,18 @@ import { useParams } from "next/navigation";
 import { useMemo } from "react";
 import { ArchiveBoxXMarkIcon, CheckIcon } from "@heroicons/react/24/outline";
 
-import { EmptyState } from "@/design-system";
-import { RouteMap } from "@/components/map";
-import { PageContainer } from "@/design-system";
-import { PageHeader } from "@/components/page-header";
 import {
+  Button,
+  EmptyState,
+  PageContainer,
+  Separator,
+  Skeleton,
   SummaryCard,
   SummaryCardBody,
   SummaryCardImage,
 } from "@/design-system";
-import { Button } from "@/design-system";
-import { Separator } from "@/design-system";
-import { Skeleton } from "@/design-system";
+import { RouteMap } from "@/components/map";
+import { PageHeader } from "@/components/page-header";
 import {
   STAGE_ORDER,
   courierPosition,
@@ -59,7 +59,7 @@ export default function DeliveryPage() {
         <EmptyState
           icon={ArchiveBoxXMarkIcon}
           title="Order not found"
-          description="This order isn't on this device. Orders in the demo are stored locally in your browser."
+          description="This order isn’t on this device. Orders in the demo are stored locally in your browser."
           action={
             <Button asChild>
               <Link href="/">Browse items</Link>
@@ -94,8 +94,8 @@ export default function DeliveryPage() {
         />
       </div>
 
-      <div className="space-y-6 p-4 md:p-6">
-        <div className="space-y-1">
+      <div className="flex flex-col gap-6 p-4 md:p-6">
+        <div className="flex flex-col gap-1">
           <div className="flex items-baseline justify-between gap-4">
             <h1>
               {current.label}
@@ -116,7 +116,7 @@ export default function DeliveryPage() {
           />
         </div>
 
-        <ol className="space-y-0">
+        <ol>
           {STAGE_ORDER.map((stage, index) => {
             const spec = stageSpec(stage);
             const complete = index < currentIndex;
@@ -188,7 +188,7 @@ export default function DeliveryPage() {
           </SummaryCardBody>
         </SummaryCard>
 
-        <dl className="space-y-2">
+        <dl className="flex flex-col gap-2">
           <div className="flex justify-between">
             <dt className="text-muted-foreground">Item</dt>
             <dd>{formatPrice(order.itemPrice)}</dd>
@@ -227,12 +227,12 @@ function PickupConfirmation({
   return (
     <PageContainer width="narrow">
       <PageHeader title="Delivery Status" />
-      <div className="space-y-6 p-4 md:p-6">
+      <div className="flex flex-col gap-6 p-4 md:p-6">
         <div className="flex flex-col items-center gap-4 py-8 text-center">
           <span className="flex size-control items-center justify-center rounded-full bg-accent text-accent-foreground">
             <CheckIcon className="size-icon" />
           </span>
-          <div className="space-y-1">
+          <div className="flex flex-col gap-1">
             <p>Pickup confirmed</p>
             <p className="mx-auto max-w-xs text-muted-foreground">
               The seller has your details and will message you to arrange a time

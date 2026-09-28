@@ -10,19 +10,26 @@ import {
   TruckIcon,
 } from "@heroicons/react/24/outline";
 
-import { EmptyState } from "@/design-system";
-import { PageContainer } from "@/design-system";
 import { PageHeader } from "@/components/page-header";
-import { StickyActionBar } from "@/design-system";
 import {
+  Badge,
+  Button,
+  EmptyState,
+  Field,
+  FieldContent,
+  FieldDescription,
+  FieldLabel,
+  FieldTitle,
+  Input,
+  PageContainer,
+  RadioGroup,
+  RadioGroupItem,
+  Separator,
+  StickyActionBar,
   SummaryCard,
   SummaryCardBody,
   SummaryCardImage,
 } from "@/design-system";
-import { Button } from "@/design-system";
-import { Input } from "@/design-system";
-import { Label } from "@/design-system";
-import { Separator } from "@/design-system";
 import {
   HOME,
   SIZE_LABEL,
@@ -33,7 +40,6 @@ import {
 } from "@/lib/geo";
 import { findItem, useStore } from "@/lib/store";
 import type { Fulfillment } from "@/lib/types";
-import { cn } from "@/lib/utils";
 
 export default function CheckoutPage() {
   const { id } = useParams<{ id: string }>();
@@ -82,7 +88,7 @@ export default function CheckoutPage() {
     <PageContainer width="narrow" className="pb-floating-nav md:pb-10">
       <PageHeader title="Checkout" />
 
-      <div className="space-y-8 p-4 md:p-6">
+      <div className="flex flex-col gap-8 p-4 md:p-6">
         <SummaryCard>
           <SummaryCardImage
             src={item.images[0]}
@@ -100,8 +106,14 @@ export default function CheckoutPage() {
           </SummaryCardBody>
         </SummaryCard>
 
-        <section className="space-y-4">
+        <RadioGroup
+          value={chosen}
+          onValueChange={(value) => setFulfillment(value as Fulfillment)}
+          aria-label="Fulfillment"
+          className="gap-4"
+        >
           <FulfillmentOption
+            value="delivery"
             icon={TruckIcon}
             title="Delivery"
             description={
@@ -114,39 +126,36 @@ export default function CheckoutPage() {
                 ? formatPrice(deliveryFee(item.size, kilometres))
                 : "—"
             }
-            selected={chosen === "delivery"}
             disabled={!canDeliver}
-            onSelect={() => setFulfillment("delivery")}
             badge="Pickup exclusive"
           />
 
           <FulfillmentOption
+            value="pickup"
             icon={HandRaisedIcon}
             title="Pick it up myself"
             description={`Arrange a time with ${item.seller.name} and meet in ${item.location.neighborhood}.`}
             price="Free"
-            selected={chosen === "pickup"}
-            onSelect={() => setFulfillment("pickup")}
           />
-        </section>
+        </RadioGroup>
 
         {chosen === "delivery" && (
-          <section className="space-y-2">
-            <Label htmlFor="dropoff">Drop-off address</Label>
+          <Field>
+            <FieldLabel htmlFor="dropoff">Drop-off address</FieldLabel>
             <Input
               id="dropoff"
               value={address}
               onChange={(e) => setAddress(e.target.value)}
               placeholder="Street address, Bengaluru"
             />
-          </section>
+          </Field>
         )}
 
-        <section className="space-y-4">
+        <section className="flex flex-col gap-4">
           <h2 className="text-muted-foreground">
             Summary
           </h2>
-          <dl className="space-y-2">
+          <dl className="flex flex-col gap-2">
             <Row label="Item" value={formatPrice(item.price)} />
             <Row
               label="Delivery"
@@ -199,61 +208,37 @@ function Row({ label, value }: { label: string; value: string }) {
 }
 
 function FulfillmentOption({
+  value,
   icon: Icon,
   title,
   description,
   price,
-  selected,
   disabled,
-  onSelect,
   badge,
 }: {
+  value: Fulfillment;
   icon: React.ComponentType<{ className?: string }>;
   title: string;
   description: string;
   price: string;
-  selected: boolean;
   disabled?: boolean;
-  onSelect: () => void;
   badge?: string;
 }) {
+  const id = `fulfillment-${value}`;
   return (
-    <button
-      type="button"
-      onClick={onSelect}
-      disabled={disabled}
-      aria-pressed={selected}
-      className={cn(
-        "flex w-full gap-4 rounded-xl border p-4 text-left transition-colors",
-        selected ? "bg-muted" : "border-border",
-        disabled && "bg-muted text-muted-foreground",
-      )}
-    >
-      <span
-        className={cn(
-          "flex size-6 shrink-0 items-center justify-center rounded-full border-2",
-          selected ? "border-primary bg-primary" : "border-muted-foreground/40",
-        )}
-      >
-        {selected && <span className="size-2 rounded-full bg-primary-foreground" />}
-      </span>
-      <span className="min-w-0 flex-1 space-y-1">
-        <span className="flex flex-wrap items-center gap-2">
-          <Icon className="size-icon text-primary" />
-          <span className="font-medium">{title}</span>
-          {badge && (
-            <span className="rounded-full bg-accent px-2 py-1 text-accent-foreground">
-              {badge}
-            </span>
-          )}
-        </span>
-        <span className="block text-muted-foreground">
-          {description}
-        </span>
-      </span>
-      <span className="shrink-0 text-foreground">
-        {price}
-      </span>
-    </button>
+    <FieldLabel htmlFor={id}>
+      <Field orientation="horizontal" data-disabled={disabled} className="gap-4">
+        <RadioGroupItem value={value} id={id} disabled={disabled} />
+        <FieldContent>
+          <FieldTitle className="flex-wrap">
+            <Icon className="size-icon text-primary" />
+            {title}
+            {badge && <Badge variant="condition">{badge}</Badge>}
+          </FieldTitle>
+          <FieldDescription>{description}</FieldDescription>
+        </FieldContent>
+        <span className="shrink-0 text-foreground">{price}</span>
+      </Field>
+    </FieldLabel>
   );
 }
