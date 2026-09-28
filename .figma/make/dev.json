@@ -48,31 +48,31 @@
     "exclusions": [
       {
         "glob": "src/design-system/figma/**",
-        "reason": "Contains Figma Code Connect mapping files (.figma.ts) that map components to Figma — not UI source anchors and must not be selected for point-and-edit."
+        "reason": "Contains Figma Code Connect mapping files (.figma.ts) that map design components to Figma node IDs — not UI rendering source anchors and must not be selected for point-and-edit."
       },
       {
         "glob": "src/**/*.figma.ts",
-        "reason": "Figma mapping files are not UI source anchors and are explicitly excluded per classification rules."
+        "reason": "Figma Code Connect mapping files are not UI source anchors and are explicitly excluded per classification rules."
       },
       {
         "glob": "src/**/*.figma.tsx",
-        "reason": "Figma mapping files are not UI source anchors and are explicitly excluded per classification rules."
+        "reason": "Figma Code Connect mapping files are not UI source anchors and are explicitly excluded per classification rules."
       },
       {
         "glob": "src/**/*.figma.js",
-        "reason": "Figma mapping files are not UI source anchors and are explicitly excluded per classification rules."
+        "reason": "Figma Code Connect mapping files are not UI source anchors and are explicitly excluded per classification rules."
       },
       {
         "glob": "src/**/*.figma.jsx",
-        "reason": "Figma mapping files are not UI source anchors and are explicitly excluded per classification rules."
+        "reason": "Figma Code Connect mapping files are not UI source anchors and are explicitly excluded per classification rules."
       },
       {
         "glob": "src/lib/**",
-        "reason": "Contains application logic, data access, state management, types, and utilities — none of which are direct UI rendering surfaces suitable as point-and-edit anchors."
+        "reason": "Contains application logic, data access, state management, geo utilities, types, and static data — none are direct UI rendering surfaces suitable as point-and-edit anchors."
       },
       {
         "glob": "scripts/**",
-        "reason": "Build and deployment tooling scripts; not UI source code."
+        "reason": "Build, deployment, and screenshot automation tooling; not UI source code."
       },
       {
         "glob": "public/**",
@@ -80,15 +80,15 @@
       },
       {
         "glob": "node_modules/**",
-        "reason": "External dependencies; not editable project source."
+        "reason": "External dependency installations; not editable project source."
       },
       {
         "glob": ".next/**",
-        "reason": "Next.js build output; generated files that should not be edited directly."
+        "reason": "Next.js build output containing generated files; should not be edited directly."
       },
       {
         "glob": ".figma/**",
-        "reason": "Figma Make configuration and code-properties metadata; not UI source anchors."
+        "reason": "Figma Make configuration, code-properties metadata, and dev-server scripts; not UI source anchors."
       }
     ],
     "generated": {
@@ -96,9 +96,9 @@
       "source": "setup-agent.point-and-edit-path-classifier",
       "prompt": "same-turn-setup-subagent-v5",
       "model": "claude-sonnet-4-6",
-      "createdAt": "2026-09-22T00:00:00.000Z",
+      "createdAt": "2026-09-26T00:00:00.000Z",
       "confidence": 0.95,
-      "explanation": "The repository has a clear Next.js App Router structure with a well-separated local design system (barrel-exported from src/design-system/index.ts) and app-specific components, making priority and library boundaries straightforward to classify with high confidence."
+      "explanation": "The repository has a clear Next.js App Router structure with a barrel-exported local design system (src/design-system/index.ts), well-separated app pages (src/app/) and app-specific components (src/components/), and all Code Connect files isolated under src/design-system/figma/, making priority and library boundaries unambiguous."
     }
   }
 }

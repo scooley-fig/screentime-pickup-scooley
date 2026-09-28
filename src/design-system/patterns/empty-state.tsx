@@ -1,35 +1,44 @@
-import type { ComponentType, ReactNode } from "react";
+import * as React from "react"
 
-import { cn } from "@/lib/utils";
+import {
+  Empty,
+  EmptyContent,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyMedia,
+  EmptyTitle,
+} from "@/design-system/components/empty"
 
-export function EmptyState({
+type EmptyStateProps = Omit<React.ComponentProps<typeof Empty>, "children"> & {
+  icon: React.ElementType
+  title: React.ReactNode
+  description: React.ReactNode
+  action?: React.ReactNode
+}
+
+/**
+ * Pickup's one-to-one code counterpart for the Figma Empty component.
+ * Use the underlying Empty primitives when a screen needs custom structure.
+ */
+function EmptyState({
   icon: Icon,
   title,
   description,
   action,
-  className,
-}: {
-  icon: ComponentType<{ className?: string }>;
-  title: string;
-  description: string;
-  action?: ReactNode;
-  className?: string;
-}) {
+  ...props
+}: EmptyStateProps) {
   return (
-    <div
-      className={cn(
-        "flex flex-col items-center justify-center gap-4 px-6 py-16 text-center",
-        className,
-      )}
-    >
-      <span className="flex size-control items-center justify-center rounded-full bg-primary text-primary-foreground">
-        <Icon className="size-icon" />
-      </span>
-      <div className="flex flex-col gap-1">
-        <p>{title}</p>
-        <p className="max-w-xs text-muted-foreground">{description}</p>
-      </div>
-      {action}
-    </div>
-  );
+    <Empty {...props}>
+      <EmptyHeader>
+        <EmptyMedia variant="icon">
+          <Icon aria-hidden />
+        </EmptyMedia>
+        <EmptyTitle>{title}</EmptyTitle>
+        <EmptyDescription>{description}</EmptyDescription>
+      </EmptyHeader>
+      {action && <EmptyContent>{action}</EmptyContent>}
+    </Empty>
+  )
 }
+
+export { EmptyState }

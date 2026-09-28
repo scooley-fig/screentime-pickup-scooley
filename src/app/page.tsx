@@ -5,11 +5,9 @@ import { useSearchParams } from "next/navigation";
 import { Suspense, useMemo } from "react";
 import { MagnifyingGlassPlusIcon } from "@heroicons/react/24/outline";
 
-import { EmptyState } from "@/design-system";
+import { Button, EmptyState, PageContainer } from "@/design-system";
 import { ItemCard } from "@/components/item-card";
-import { PageContainer } from "@/design-system";
 import { PromoRail } from "@/components/promo-rail";
-import { Button } from "@/design-system";
 import {
   browseHref,
   categoryLabel,
@@ -71,7 +69,7 @@ function HomeContent() {
         <EmptyState
           icon={MagnifyingGlassPlusIcon}
           title="Nothing listed in this category"
-          description="Try another category to see more of what's listed in Bengaluru."
+          description="Try another category to see more of what’s listed in Bengaluru."
         />
       ) : (
         <div className="grid grid-cols-2 border-t md:grid-cols-3 lg:grid-cols-4">

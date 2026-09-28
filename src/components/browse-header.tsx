@@ -5,13 +5,16 @@ import { usePathname, useSearchParams } from "next/navigation";
 import { MagnifyingGlassIcon } from "@heroicons/react/24/outline";
 import { ChevronDownIcon } from "@heroicons/react/20/solid";
 
-import { PickupLogo } from "@/design-system";
-import { UserAvatar } from "@/design-system";
-import { Button } from "@/design-system";
-import { IconButton } from "@/design-system";
+import {
+  Avatar,
+  AvatarFallback,
+  Button,
+  IconButton,
+  PickupLogo,
+} from "@/design-system";
 import { categoryLabel, parseCategory } from "@/lib/browse";
 import { ME } from "@/lib/data/items";
-import { cn } from "@/lib/utils";
+import { cn, initialsFromName } from "@/lib/utils";
 
 /**
  * Floats over the browse content on both list and map. Browse views reserve
@@ -68,7 +71,9 @@ export function BrowseHeader() {
             onMap && "shadow-brand",
           )}
         >
-          <UserAvatar name={ME.name} />
+          <Avatar aria-hidden>
+            <AvatarFallback>{initialsFromName(ME.name)}</AvatarFallback>
+          </Avatar>
         </Link>
       </div>
     </header>
