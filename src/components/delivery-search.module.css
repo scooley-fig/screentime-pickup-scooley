@@ -17,6 +17,10 @@
   line-height: 1.5;
 }
 
+.hero input {
+  color: var(--card-foreground);
+}
+
 .art {
   position: absolute;
   inset-block-start: 0;

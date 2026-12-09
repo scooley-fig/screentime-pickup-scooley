@@ -96,13 +96,12 @@ await page.getByRole("button", { name: /Service Road/ }).click();
 await manualCheck.click();
 await page.getByText(/availability is unknown/).waitFor();
 
-await address.fill("80 Feet Road");
-await address.press("Enter");
+await address.fill("80");
 const firstMatch = page.getByRole("button", { name: /80 Feet Road, Koramangala/ });
 await firstMatch.waitFor();
 await address.press("ArrowDown");
 assert.equal(await firstMatch.evaluate((button) => button === document.activeElement), true);
-assert.equal(await address.inputValue(), "80 Feet Road");
+assert.equal(await address.inputValue(), "80");
 await firstMatch.press("Enter");
 await manualCheck.click();
 await available.waitFor();

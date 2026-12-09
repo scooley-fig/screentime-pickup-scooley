@@ -51,6 +51,8 @@ const FAILURE_MESSAGES: Record<AddressFailure, string> = {
   throttled: "Too many requests. Wait a moment, then retry.",
   unavailable: "The address service is unavailable. Try again.",
 };
+const MIN_QUERY_LENGTH = 2;
+const SUGGESTION_DELAY_MS = 250;
 
 function requestFailure(error: unknown): AddressFailure {
   return error instanceof AddressRequestError ? error.reason : "unavailable";
@@ -82,13 +84,17 @@ export function DeliverySearch({
   });
   const [errors, setErrors] = useState<Partial<AddressFields>>({});
   const request = useRef<AbortController | null>(null);
+  const suggestionTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const composing = useRef(false);
   const search = useRef<HTMLInputElement>(null);
   const manualInputs = useRef<Partial<Record<keyof AddressFields, HTMLInputElement | null>>>({});
   const moveFocus = useRef(false);
   const choices = useRef<HTMLUListElement>(null);
 
-  useEffect(() => () => request.current?.abort(), []);
+  useEffect(() => () => {
+    clearTimeout(suggestionTimer.current);
+    request.current?.abort();
+  }, []);
   useEffect(() => {
     if (!moveFocus.current) return;
     moveFocus.current = false;
@@ -101,6 +107,8 @@ export function DeliverySearch({
   }
 
   function invalidate() {
+    clearTimeout(suggestionTimer.current);
+    suggestionTimer.current = undefined;
     request.current?.abort();
     request.current = null;
     setSelected(null);
@@ -115,12 +123,14 @@ export function DeliverySearch({
   }
 
   async function find(value: string, retry = false) {
+    clearTimeout(suggestionTimer.current);
+    suggestionTimer.current = undefined;
     if (request.current) return;
     if (!value.trim()) {
       setLookup({ phase: "required" });
       return;
     }
-    if (value.trim().length < 3) {
+    if (value.trim().length < MIN_QUERY_LENGTH) {
       setLookup({ phase: "incomplete" });
       return;
     }
@@ -137,6 +147,12 @@ export function DeliverySearch({
     } finally {
       finish(controller);
     }
+  }
+
+  function suggest(value: string) {
+    if (item || value.trim().length < MIN_QUERY_LENGTH) return;
+    clearTimeout(suggestionTimer.current);
+    suggestionTimer.current = setTimeout(() => void find(value), SUGGESTION_DELAY_MS);
   }
 
   async function check(candidate?: Destination) {
@@ -204,13 +220,20 @@ export function DeliverySearch({
   }
 
   function moveAmongCandidates(event: KeyboardEvent<HTMLElement>) {
-    if (lookup.phase !== "matches" || event.nativeEvent.isComposing) return;
-    if (event.key === "Escape") {
+    if (event.nativeEvent.isComposing || composing.current) return;
+    const fromSearch = search.current === event.target;
+    const fromChoice = choices.current?.contains(event.target as Node);
+    if (!fromSearch && !fromChoice) return;
+    if (event.key === "Escape" && (
+      lookup.phase === "matches" || lookup.phase === "searching" || suggestionTimer.current !== undefined
+    )) {
       event.preventDefault();
+      invalidate();
       setLookup({ phase: "dismissed" });
       search.current?.focus();
       return;
     }
+    if (lookup.phase !== "matches") return;
     if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
     const buttons = Array.from(choices.current?.querySelectorAll("button") ?? []);
     const index = buttons.findIndex((button) => button === event.target);
@@ -224,7 +247,7 @@ export function DeliverySearch({
   const lookupMessage =
     lookup.phase === "searching" ? "Looking for matching addresses…" :
     lookup.phase === "required" ? "Enter your street address to continue." :
-    lookup.phase === "incomplete" ? "Enter at least three characters of the street name." :
+    lookup.phase === "incomplete" ? "Enter at least two characters of the street name or postal code." :
     lookup.phase === "empty" ? "No address found. Check the spelling or enter it manually." :
     lookup.phase === "matches" ? `${lookup.candidates.length} ${lookup.candidates.length === 1 ? "matching address" : "matching addresses"}. Choose an address.` :
     lookup.phase === "error" ? FAILURE_MESSAGES[lookup.reason] :
@@ -272,7 +295,12 @@ export function DeliverySearch({
         noValidate
         onSubmit={submit}
         onCompositionStart={() => { composing.current = true; }}
-        onCompositionEnd={() => { composing.current = false; }}
+        onCompositionEnd={(event) => {
+          composing.current = false;
+          if (event.target === search.current && search.current) {
+            suggest(search.current.value);
+          }
+        }}
         onKeyDown={(event) => {
           if (event.key === "Enter" && (event.nativeEvent.isComposing || composing.current)) {
             event.preventDefault();
@@ -331,9 +359,12 @@ export function DeliverySearch({
                   placeholder="Street address"
                   aria-invalid={invalidQuery}
                   aria-describedby={`${id}-status`}
+                  aria-controls={lookup.phase === "matches" ? `${id}-choices` : undefined}
                   onChange={(event) => {
+                    const value = event.target.value;
                     invalidate();
-                    updateQuery(event.target.value);
+                    updateQuery(value);
+                    if (!composing.current) suggest(value);
                   }}
                 />
               </InputGroup>
@@ -349,6 +380,32 @@ export function DeliverySearch({
                 )}
               </Button>
             </div>
+            {lookup.phase === "matches" && (
+              <ul
+                id={`${id}-choices`}
+                ref={choices}
+                aria-label="Matching addresses"
+                className="grid max-h-56 gap-1 overflow-y-auto rounded-xl border border-border bg-popover p-1 text-popover-foreground shadow-float"
+              >
+                {lookup.candidates.map((candidate) => (
+                  <li key={candidate.id}>
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      className="h-auto min-h-control w-full justify-start whitespace-normal text-start wrap-anywhere"
+                      onClick={() => {
+                        setSelected(candidate);
+                        updateQuery(candidate.label);
+                        setLookup({ phase: "idle" });
+                        search.current?.focus();
+                      }}
+                    >
+                      {candidate.label}
+                    </Button>
+                  </li>
+                ))}
+              </ul>
+            )}
           </Field>
         )}
 
@@ -370,28 +427,6 @@ export function DeliverySearch({
 
         {!manual && selected && (
           <p className="wrap-anywhere">{selected.label}</p>
-        )}
-
-        {lookup.phase === "matches" && (
-          <ul ref={choices} aria-label="Matching addresses" className="grid gap-2">
-            {lookup.candidates.map((candidate) => (
-              <li key={candidate.id}>
-                <Button
-                  type="button"
-                  variant="outline"
-                  className="h-auto min-h-control w-full justify-start whitespace-normal text-start wrap-anywhere"
-                  onClick={() => {
-                    setSelected(candidate);
-                    updateQuery(candidate.label);
-                    setLookup({ phase: "idle" });
-                    search.current?.focus();
-                  }}
-                >
-                  {candidate.label}
-                </Button>
-              </li>
-            ))}
-          </ul>
         )}
 
         {!manual && !query && lookup.phase === "idle" && (
