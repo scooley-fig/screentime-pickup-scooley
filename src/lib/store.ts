@@ -10,8 +10,9 @@ import {
   backgroundForImage,
 } from "./data/items";
 import { NEIGHBORHOODS } from "./data/neighborhoods";
-import { HOME, deliveryFee, distanceKm } from "./geo";
-import type { Draft, Fulfillment, Item, Order } from "./types";
+import { deliverySearchEnabled, quoteForDestination, type DeliveryQuote } from "./delivery-address";
+import { HOME } from "./geo";
+import type { Draft, Item, Order } from "./types";
 
 export { useHydrated } from "./clock";
 
@@ -40,7 +41,10 @@ type State = {
 
 type Actions = {
   toggleSaved: (id: string) => void;
-  placeOrder: (item: Item, fulfillment: Fulfillment, dropoff: string) => Order;
+  placeOrder: (item: Item, selection: { fulfillment: "pickup" } | {
+    fulfillment: "delivery";
+    quote: DeliveryQuote;
+  }) => Order | null;
   addListing: (draft: Draft) => Item;
   markSold: (id: string) => void;
   removeListing: (id: string) => void;
@@ -63,18 +67,26 @@ export const useStore = create<State & Actions>()(
             : [id, ...s.savedIds],
         })),
 
-      placeOrder: (item, fulfillment, dropoff) => {
-        const kilometres = distanceKm(item.location, HOME);
-        const fee =
-          fulfillment === "delivery"
-            ? deliveryFee(item.size, kilometres)
-            : 0;
+      placeOrder: (item, selection) => {
+        let accepted: DeliveryQuote | null = null;
+        if (selection.fulfillment === "delivery") {
+          if (!deliverySearchEnabled || selection.quote.itemId !== item.id) return null;
+          accepted = quoteForDestination(item, selection.quote.destination);
+          if (!accepted || accepted.fee !== selection.quote.fee) return null;
+        }
+        const fee = accepted?.fee ?? 0;
         const seed = get().orders.length;
         const order: Order = {
           id: `SM-${Math.random().toString(36).toUpperCase().slice(2, 8)}`,
           itemId: item.id,
-          fulfillment,
-          dropoffAddress: dropoff,
+          fulfillment: selection.fulfillment,
+          dropoffAddress: accepted?.destination.label ?? "",
+          ...(accepted && {
+            destination: {
+              ...accepted.destination,
+              coordinates: { ...accepted.destination.coordinates },
+            },
+          }),
           itemPrice: item.price,
           deliveryFee: fee,
           total: item.price + fee,

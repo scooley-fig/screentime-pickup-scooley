@@ -3,7 +3,7 @@
 import Link from "next/link";
 
 import { useParams, useRouter } from "next/navigation";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import {
   ArchiveBoxXMarkIcon,
   HandRaisedIcon,
@@ -11,6 +11,7 @@ import {
 } from "@heroicons/react/24/outline";
 
 import { PageHeader } from "@/components/page-header";
+import { DeliverySearch } from "@/components/delivery-search";
 import {
   Badge,
   Button,
@@ -20,7 +21,6 @@ import {
   FieldDescription,
   FieldLabel,
   FieldTitle,
-  Input,
   PageContainer,
   RadioGroup,
   RadioGroupItem,
@@ -31,13 +31,16 @@ import {
   SummaryCardImage,
 } from "@/design-system";
 import {
-  HOME,
   SIZE_LABEL,
-  deliveryFee,
   distanceKm,
   formatDistance,
   formatPrice,
 } from "@/lib/geo";
+import {
+  deliverySearchEnabled,
+  quoteForDestination,
+  type DeliveryQuote,
+} from "@/lib/delivery-address";
 import { findItem, useStore } from "@/lib/store";
 import type { Fulfillment } from "@/lib/types";
 
@@ -49,8 +52,10 @@ export default function CheckoutPage() {
   const item = findItem(id, listings);
 
   const [fulfillment, setFulfillment] = useState<Fulfillment>("delivery");
-  const [address, setAddress] = useState(HOME.address);
+  const [quote, setQuote] = useState<DeliveryQuote | null>(null);
   const [submitting, setSubmitting] = useState(false);
+  const [confirmationMessage, setConfirmationMessage] = useState("");
+  const confirming = useRef(false);
 
   if (!item) {
     return (
@@ -70,17 +75,45 @@ export default function CheckoutPage() {
     );
   }
 
-  const kilometres = distanceKm(item.location, HOME);
-  const fee =
-    fulfillment === "delivery" ? deliveryFee(item.size, kilometres) : 0;
-  const total = item.price + fee;
-  const canDeliver = item.deliveryAvailable;
+  const canDeliver = deliverySearchEnabled && item.deliveryAvailable;
   const chosen = canDeliver ? fulfillment : "pickup";
+  const currentQuote = quote?.itemId === item.id ? quote : null;
+  const fee = chosen === "delivery" ? currentQuote?.fee : 0;
+  const total = fee === undefined ? undefined : item.price + fee;
+  const kilometres = currentQuote
+    ? distanceKm(item.location, currentQuote.destination.coordinates)
+    : undefined;
+  const action = chosen === "pickup"
+    ? `Buy for pickup · ${formatPrice(item.price)}`
+    : total === undefined
+      ? "Check delivery to continue"
+      : `Buy and request delivery · ${formatPrice(total)}`;
 
   function confirm() {
-    if (!item) return;
+    if (!item || confirming.current) return;
+    if (chosen === "delivery") {
+      if (!currentQuote) return;
+      const latest = quoteForDestination(item, currentQuote.destination);
+      if (!latest || latest.fee !== currentQuote.fee) {
+        setQuote(latest);
+        setConfirmationMessage(latest
+          ? "The delivery fee changed. Review the new total and confirm again."
+          : "Delivery is no longer available for this address. Choose another address or pick up instead.");
+        return;
+      }
+    }
+    confirming.current = true;
     setSubmitting(true);
-    const order = placeOrder(item, chosen, address);
+    const order = chosen === "delivery" && currentQuote
+      ? placeOrder(item, { fulfillment: "delivery", quote: currentQuote })
+      : placeOrder(item, { fulfillment: "pickup" });
+    if (!order) {
+      confirming.current = false;
+      setSubmitting(false);
+      setConfirmationMessage("Delivery could not be confirmed. Check your address again.");
+      setQuote(null);
+      return;
+    }
     router.push(`/delivery/${order.id}`);
   }
 
@@ -101,7 +134,8 @@ export default function CheckoutPage() {
               {formatPrice(item.price)}
             </p>
             <p className="text-muted-foreground">
-              {item.location.neighborhood} · {formatDistance(kilometres)}
+              {item.location.neighborhood}
+              {kilometres !== undefined && ` · ${formatDistance(kilometres)}`}
             </p>
           </SummaryCardBody>
         </SummaryCard>
@@ -119,12 +153,12 @@ export default function CheckoutPage() {
             description={
               canDeliver
                 ? `A neighbor picks it up in ${item.location.neighborhood} and brings it to you. ${SIZE_LABEL[item.size]}.`
-                : "This seller isn't offering delivery for this item."
+                : item.deliveryAvailable
+                  ? "Delivery is currently unavailable in this demo."
+                  : "This seller isn't offering delivery for this item."
             }
             price={
-              canDeliver
-                ? formatPrice(deliveryFee(item.size, kilometres))
-                : "—"
+              canDeliver && currentQuote ? formatPrice(currentQuote.fee) : "—"
             }
             disabled={!canDeliver}
             badge="Pickup exclusive"
@@ -139,16 +173,17 @@ export default function CheckoutPage() {
           />
         </RadioGroup>
 
-        {chosen === "delivery" && (
-          <Field>
-            <FieldLabel htmlFor="dropoff">Drop-off address</FieldLabel>
-            <Input
-              id="dropoff"
-              value={address}
-              onChange={(e) => setAddress(e.target.value)}
-              placeholder="Street address, Bengaluru"
+        {canDeliver && (
+          <div hidden={chosen !== "delivery"}>
+            <DeliverySearch
+              key={item.id}
+              item={item}
+              onQuote={(next) => {
+                setConfirmationMessage("");
+                setQuote(next);
+              }}
             />
-          </Field>
+          </div>
         )}
 
         <section className="flex flex-col gap-4">
@@ -159,39 +194,36 @@ export default function CheckoutPage() {
             <Row label="Item" value={formatPrice(item.price)} />
             <Row
               label="Delivery"
-              value={chosen === "delivery" ? formatPrice(fee) : "Free"}
+              value={chosen === "pickup" ? "Free" : fee === undefined ? "Pending address check" : formatPrice(fee)}
             />
             <Separator />
             <div className="flex items-baseline justify-between">
               <dt>Total</dt>
               <dd>
-                {formatPrice(total)}
+                {total === undefined ? "—" : formatPrice(total)}
               </dd>
             </div>
           </dl>
           <p className="text-muted-foreground">
-            Demo checkout — no payment is collected.
+            Demo checkout. No payment is collected.
           </p>
+          {confirmationMessage && <p role="status">{confirmationMessage}</p>}
         </section>
 
         <div className="hidden md:block">
           <Button
             onClick={confirm}
-            disabled={submitting}
+            disabled={submitting || total === undefined}
             className="w-full"
           >
-            {chosen === "delivery"
-              ? `Buy and request delivery · ${formatPrice(total)}`
-              : `Buy for pickup · ${formatPrice(total)}`}
+            {action}
           </Button>
         </div>
       </div>
 
       <StickyActionBar>
-        <Button onClick={confirm} disabled={submitting} className="w-full">
-          {chosen === "delivery"
-            ? `Buy and request delivery · ${formatPrice(total)}`
-            : `Buy for pickup · ${formatPrice(total)}`}
+        <Button onClick={confirm} disabled={submitting || total === undefined} className="w-full">
+          {action}
         </Button>
       </StickyActionBar>
     </PageContainer>

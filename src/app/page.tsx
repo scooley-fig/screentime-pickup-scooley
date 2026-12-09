@@ -7,6 +7,7 @@ import { MagnifyingGlassPlusIcon } from "@heroicons/react/24/outline";
 
 import { Button, EmptyState, PageContainer } from "@/design-system";
 import { ItemCard } from "@/components/item-card";
+import { DeliverySearch } from "@/components/delivery-search";
 import { PromoRail } from "@/components/promo-rail";
 import {
   browseHref,
@@ -16,6 +17,7 @@ import {
   type BrowseCategory,
 } from "@/lib/browse";
 import { MARKET_ITEMS } from "@/lib/data/items";
+import { deliverySearchEnabled } from "@/lib/delivery-address";
 import { CATEGORIES } from "@/lib/types";
 
 const HOME_TABS: BrowseCategory[] = ["All", ...CATEGORIES];
@@ -38,7 +40,14 @@ function HomeContent() {
 
   return (
     <PageContainer className="pt-browse-header pb-floating-nav md:pb-10">
-      <PromoRail />
+      {deliverySearchEnabled ? (
+        <>
+          <div className="px-4">
+            <DeliverySearch />
+          </div>
+          <h2 className="mt-6 px-4 type-display-medium">Fresh finds nearby</h2>
+        </>
+      ) : <PromoRail />}
 
       <nav
         aria-label="Categories"

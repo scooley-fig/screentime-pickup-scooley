@@ -1,7 +1,7 @@
 "use client";
 
 import { useClock } from "./clock";
-import { HOME, pointAlongPath } from "./geo";
+import { pointAlongPath } from "./geo";
 import type { DeliveryStage, Item, LatLng, Order } from "./types";
 
 /** A full simulated delivery runs this long from order placement to drop-off. */
@@ -72,14 +72,15 @@ function bend(from: LatLng, to: LatLng, amount: number): LatLng {
 
 /** Courier standby point, to the seller, then on to the buyer. */
 export function routeFor(order: Order, item: Item): LatLng[] {
+  if (order.fulfillment !== "delivery" || !order.destination) return [];
   const seller = { lat: item.location.lat, lng: item.location.lng };
-  const home = { lat: HOME.lat, lng: HOME.lng };
+  const { coordinates } = order.destination;
   return [
     order.courierStart,
     bend(order.courierStart, seller, 0.14),
     seller,
-    bend(seller, home, -0.12),
-    home,
+    bend(seller, coordinates, -0.12),
+    coordinates,
   ];
 }
 
@@ -97,7 +98,7 @@ export function courierPosition(route: LatLng[], progress: number): LatLng {
 
 export function progressFor(order: Order, now: number): number {
   if (order.fulfillment !== "delivery") return 1;
-  return Math.min((now - order.placedAt) / DELIVERY_DURATION_MS, 1);
+  return Math.max(0, Math.min((now - order.placedAt) / DELIVERY_DURATION_MS, 1));
 }
 
 /** The 90s simulation stands in for a delivery of roughly this many minutes. */

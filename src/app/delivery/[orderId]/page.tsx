@@ -84,89 +84,103 @@ export default function DeliveryPage() {
     <PageContainer width="narrow" className="pb-floating-nav md:pb-10">
       <PageHeader title="Delivery Status" />
 
-      <div className="h-64 md:h-80">
-        <RouteMap
-          route={route}
-          courier={done ? undefined : courier}
-          sellerLabel={item.location.neighborhood}
-          buyerLabel="You"
-          pickedUp={progress >= 0.5}
-        />
-      </div>
-
-      <div className="flex flex-col gap-6 p-4 md:p-6">
-        <div className="flex flex-col gap-1">
-          <div className="flex items-baseline justify-between gap-4">
-            <h1>
-              {current.label}
-            </h1>
-            {!done && (
-              <span className="shrink-0 text-muted-foreground">
-                {eta} min away
-              </span>
-            )}
-          </div>
-          <p className="text-muted-foreground">{current.detail}</p>
-        </div>
-
-        <div className="h-1 overflow-hidden rounded-full bg-muted">
-          <div
-            className="h-full rounded-full bg-primary transition-[width] duration-300 ease-linear"
-            style={{ width: `${Math.round(progress * 100)}%` }}
+      {order.destination && (
+        <div className="h-64 md:h-80">
+          <RouteMap
+            route={route}
+            courier={done ? undefined : courier}
+            sellerLabel={item.location.neighborhood}
+            buyerLabel="You"
+            pickedUp={progress >= 0.5}
           />
         </div>
+      )}
 
-        <ol>
-          {STAGE_ORDER.map((stage, index) => {
-            const spec = stageSpec(stage);
-            const complete = index < currentIndex;
-            const active = index === currentIndex;
-            const last = index === STAGE_ORDER.length - 1;
-            return (
-              <li key={stage} className="flex gap-4">
-                <div className="flex flex-col items-center">
-                  <span
-                    className={cn(
-                      "flex size-6 shrink-0 items-center justify-center rounded-full border-2 transition-colors",
-                      complete || active
-                        ? "border-primary bg-primary text-primary-foreground"
-                        : "border-muted-foreground/30",
-                    )}
-                  >
-                    {complete && <CheckIcon className="size-4" />}
-                    {active && !complete && (
-                      <span className="size-2 rounded-full bg-primary-foreground" />
-                    )}
+      <div className="flex flex-col gap-6 p-4 md:p-6">
+        {order.destination ? (
+          <>
+            <p className="text-muted-foreground">Simulated delivery tracking</p>
+            <div className="flex flex-col gap-1">
+              <div className="flex items-baseline justify-between gap-4">
+                <h1>
+                  {current.label}
+                </h1>
+                {!done && (
+                  <span className="shrink-0 text-muted-foreground">
+                    {eta} min away
                   </span>
-                  {!last && (
-                    <span
-                      className={cn(
-                        "w-0.5 flex-1 transition-colors",
-                        complete ? "bg-primary" : "bg-border",
+                )}
+              </div>
+              <p className="text-muted-foreground">{current.detail}</p>
+            </div>
+
+            <div className="h-1 overflow-hidden rounded-full bg-muted">
+              <div
+                className="h-full rounded-full bg-primary transition-[width] duration-300 ease-linear"
+                style={{ width: `${Math.round(progress * 100)}%` }}
+              />
+            </div>
+
+            <ol>
+              {STAGE_ORDER.map((stage, index) => {
+                const spec = stageSpec(stage);
+                const complete = index < currentIndex;
+                const active = index === currentIndex;
+                const last = index === STAGE_ORDER.length - 1;
+                return (
+                  <li key={stage} className="flex gap-4">
+                    <div className="flex flex-col items-center">
+                      <span
+                        className={cn(
+                          "flex size-6 shrink-0 items-center justify-center rounded-full border-2 transition-colors",
+                          complete || active
+                            ? "border-primary bg-primary text-primary-foreground"
+                            : "border-muted-foreground/30",
+                        )}
+                      >
+                        {complete && <CheckIcon className="size-4" />}
+                        {active && !complete && (
+                          <span className="size-2 rounded-full bg-primary-foreground" />
+                        )}
+                      </span>
+                      {!last && (
+                        <span
+                          className={cn(
+                            "w-0.5 flex-1 transition-colors",
+                            complete ? "bg-primary" : "bg-border",
+                          )}
+                        />
                       )}
-                    />
-                  )}
-                </div>
-                <div className={cn("pb-6", last && "pb-0")}>
-                  <p
-                    className={cn(
-                      active || complete
-                        ? "text-foreground"
-                        : "text-muted-foreground",
-                    )}
-                  >
-                    {spec.label}
-                  </p>
-                  {active && (
-                    <p className="text-muted-foreground">
-                      {spec.detail}
-                    </p>
-                  )}
-                </div>
-              </li>
-            );
-          })}
-        </ol>
+                    </div>
+                    <div className={cn("pb-6", last && "pb-0")}>
+                      <p
+                        className={cn(
+                          active || complete
+                            ? "text-foreground"
+                            : "text-muted-foreground",
+                        )}
+                      >
+                        {spec.label}
+                      </p>
+                      {active && (
+                        <p className="text-muted-foreground">
+                          {spec.detail}
+                        </p>
+                      )}
+                    </div>
+                  </li>
+                );
+              })}
+            </ol>
+          </>
+        ) : (
+          <div>
+            <h1>Past delivery order</h1>
+            <p className="text-muted-foreground">
+              This order has a saved address and no verified route endpoint.
+            </p>
+          </div>
+        )}
 
         <Separator />
 
@@ -182,7 +196,7 @@ export default function DeliveryPage() {
             <p className="text-muted-foreground">
               Courier: {order.courierName}
             </p>
-            <p className="truncate text-muted-foreground">
+            <p className="wrap-anywhere text-muted-foreground">
               To {order.dropoffAddress}
             </p>
           </SummaryCardBody>
@@ -199,7 +213,7 @@ export default function DeliveryPage() {
           </div>
           <Separator />
           <div className="flex justify-between">
-            <dt>Total paid</dt>
+            <dt>Order total</dt>
             <dd>
               {formatPrice(order.total)}
             </dd>

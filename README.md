@@ -37,10 +37,16 @@ npm run typecheck
 npm run lint
 npx playwright install chromium   # once
 npm run shots                     # phone + desktop screenshots → .screenshots/
-npm run flow                      # buy an item and sample delivery tracking
+npm run flow                      # check demo delivery search, checkout and tracking
 ```
 
 Set `BASE_URL` if the app is not on port 3000, or `SCALE=2` for retina captures.
+
+Start the server with `NEXT_PUBLIC_DELIVERY_SEARCH_DEMO=1 npm run dev` to use
+the fixture-backed delivery flow and run `npm run flow`. The browse panel’s demo
+shortcut returns two Bengaluru addresses. With the flag off, shoppers can
+confirm pickup and view past orders. A full reload clears the current address
+selection. Confirmed demo orders stay in browser storage.
 
 ### Deploy (Figma Cloud)
 

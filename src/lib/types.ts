@@ -1,3 +1,5 @@
+import type { Destination } from "./delivery-address";
+
 export const CATEGORIES = [
   "Music Gear",
   "Furniture",
@@ -59,6 +61,7 @@ export type Order = {
   itemId: string;
   fulfillment: Fulfillment;
   dropoffAddress: string;
+  destination?: Destination;
   itemPrice: number;
   deliveryFee: number;
   total: number;
